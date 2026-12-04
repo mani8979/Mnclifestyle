@@ -572,7 +572,7 @@ export default function ProductForm({
           <button
             type="button"
             disabled={isSubmitting}
-            onClick={() => handleSubmit(true)}
+            onClick={() => handleSubmit(isEdit ? undefined : true)}
             className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-xs flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
           >
             {isSubmitting ? (
@@ -1159,7 +1159,7 @@ export default function ProductForm({
             <button
               type="button"
               disabled={isSubmitting}
-              onClick={() => handleSubmit(true)}
+              onClick={() => handleSubmit(isEdit ? undefined : true)}
               className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-xs flex items-center gap-2 disabled:opacity-50 cursor-pointer"
             >
               {isSubmitting ? (

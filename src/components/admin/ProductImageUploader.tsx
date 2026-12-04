@@ -14,6 +14,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { MAX_FILE_SIZE_BYTES, MAX_GALLERY_IMAGES, ALLOWED_FORMATS } from '@/lib/storage/cloudinary-constants';
+import { DEFAULT_FALLBACK_IMAGE } from '@/utils/image';
 import ImageUrlPreviewCard, { useValidatedImagePreview } from './ImageUrlPreviewCard';
 
 export interface UploadedImageItem {
@@ -572,12 +573,16 @@ export default function ProductImageUploader({
               </p>
             </div>
           )}
-          {images.map((img, idx) => (
+          {images.map((img, idx) => {
+            const isPlaceholder = img.url === DEFAULT_FALLBACK_IMAGE;
+            return (
             <div
               key={idx}
-              className={`p-3.5 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center gap-4 ${idx === 0
-                ? 'border-blue-500 shadow-xs bg-blue-50/50'
-                : 'bg-slate-50 border-slate-200'
+              className={`p-3.5 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center gap-4 ${isPlaceholder
+                ? 'border-amber-400 shadow-xs bg-amber-50/40'
+                : idx === 0
+                  ? 'border-blue-500 shadow-xs bg-blue-50/50'
+                  : 'bg-slate-50 border-slate-200'
                 }`}
             >
               {/* Thumbnail Container */}
@@ -592,10 +597,21 @@ export default function ProductImageUploader({
                     Primary
                   </div>
                 )}
+                {isPlaceholder && (
+                  <div className="absolute bottom-1 left-1 bg-amber-500 text-white font-bold text-[8px] uppercase tracking-wider px-1.5 py-0.5 rounded shadow">
+                    Placeholder
+                  </div>
+                )}
               </div>
 
               {/* Details & Alt Text */}
               <div className="flex-1 min-w-0 space-y-1.5">
+                {isPlaceholder && (
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-100/80 border border-amber-300 text-amber-900 text-[11px] font-semibold">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0 text-amber-700" />
+                    <span>Temporary Fallback Placeholder — Not an actual product photo. Upload or paste a real image before publishing.</span>
+                  </div>
+                )}
                 <div className="flex items-center gap-2">
                   <span className="text-[11px] font-mono text-blue-600 truncate max-w-sm">
                     {img.key ? `Cloudinary: ${img.key}` : img.url}
@@ -721,7 +737,8 @@ export default function ProductImageUploader({
                 </button>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
 
         <input

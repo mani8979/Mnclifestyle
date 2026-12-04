@@ -21,6 +21,7 @@ import {
   Send,
 } from 'lucide-react';
 import { formatINR } from '@/utils/currency';
+import { DEFAULT_FALLBACK_IMAGE } from '@/utils/image';
 
 interface ProductItem {
   _id: string;
@@ -763,7 +764,8 @@ export default function ProductListClient({ initialCategories = [] }: ProductLis
             {/* Mobile Product Card Layout (< 768px) */}
             <div className="md:hidden divide-y divide-slate-100">
               {products.map((p) => {
-                const primaryImg = p.images?.[0] || 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=300&q=80';
+                const primaryImg = p.images?.[0] || DEFAULT_FALLBACK_IMAGE;
+                const isPlaceholderImage = !p.images?.[0] || p.images[0] === DEFAULT_FALLBACK_IMAGE;
                 const isDiscounted = Boolean(p.originalPrice && p.originalPrice > p.price);
                 const isSelected = selectedProductIds.includes(p._id);
 
@@ -883,7 +885,15 @@ export default function ProductListClient({ initialCategories = [] }: ProductLis
                         )}
                       </div>
 
-                      <div className="shrink-0">
+                      <div className="shrink-0 flex items-center gap-1.5 flex-wrap justify-end">
+                        {isPlaceholderImage && (
+                          <span
+                            title="Using shared default fallback image — replace with a real product photo before publishing"
+                            className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-300"
+                          >
+                            Placeholder Image
+                          </span>
+                        )}
                         {p.isActive ? (
                           <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                             Published
@@ -1003,7 +1013,8 @@ export default function ProductListClient({ initialCategories = [] }: ProductLis
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-slate-700">
                   {products.map((p) => {
-                    const primaryImg = p.images?.[0] || 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=300&q=80';
+                    const primaryImg = p.images?.[0] || DEFAULT_FALLBACK_IMAGE;
+                    const isPlaceholderImage = !p.images?.[0] || p.images[0] === DEFAULT_FALLBACK_IMAGE;
                     const isDiscounted = Boolean(p.originalPrice && p.originalPrice > p.price);
                     const isSelected = selectedProductIds.includes(p._id);
 
@@ -1069,6 +1080,14 @@ export default function ProductListClient({ initialCategories = [] }: ProductLis
                                     {p.linkedVariantCount} colors mapped
                                   </span>
                                 ) : null}
+                                {isPlaceholderImage && (
+                                  <span
+                                    title="Using shared default fallback image — replace with a real product photo before publishing"
+                                    className="text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-300 font-semibold"
+                                  >
+                                    Placeholder Image
+                                  </span>
+                                )}
                               </div>
                             </div>
                           </div>
