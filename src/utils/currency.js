@@ -21,9 +21,18 @@ export const formatINR = (amount) => {
   return inrFormatter.format(amount);
 };
 
+export const calculateDiscountPercent = (price, originalPrice) => {
+  const selling = Number(price);
+  const original = Number(originalPrice);
+  if (!Number.isFinite(selling) || selling <= 0 || !Number.isFinite(original) || original <= selling) {
+    return 0;
+  }
+  return Math.round(((original - selling) / selling) * 100);
+};
+
 export const calculateDiscount = (price, originalPrice) => {
-  if (!originalPrice || originalPrice <= price) return null;
-  const discount = Math.round(((originalPrice - price) / originalPrice) * 100);
+  const discount = calculateDiscountPercent(price, originalPrice);
+  if (discount <= 0) return null;
   return `${discount}% OFF`;
 };
 

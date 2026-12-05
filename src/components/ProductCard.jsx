@@ -2,7 +2,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { Link } from '@/lib/router-bridge';
-import { formatINR } from '../utils/currency';
+import { formatINR, calculateDiscountPercent } from '../utils/currency';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { slugify } from '../data/products';
 import { getSafeImageSrc, shouldUnoptimizeImage } from '../utils/image';
@@ -26,7 +26,7 @@ export default function ProductCard({ product, index }) {
   const hasDiscount = Boolean(product.originalPrice && product.originalPrice > product.price);
   const savingsAmount = hasDiscount ? product.originalPrice - product.price : 0;
   const discountPercent = hasDiscount
-    ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
+    ? calculateDiscountPercent(product.price, product.originalPrice)
     : 0;
 
   const productSlug = product.slug || slugify(product.name);
