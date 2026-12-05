@@ -35,10 +35,10 @@ export default function AdminSidebar({ isMobileOpen, onCloseMobile }: AdminSideb
             <ShieldCheck className="w-4 h-4 text-blue-400" />
           </div>
           <div>
-            <span className="font-serif text-lg tracking-tight text-white font-normal block leading-tight">
+            <span className="font-sans text-base tracking-tight text-white font-bold block leading-tight">
               MNC LifeStyle
             </span>
-            <span className="text-[9px] uppercase tracking-[0.2em] text-blue-400 font-semibold block">
+            <span className="text-[11px] uppercase tracking-[0.16em] text-blue-400 font-semibold block">
               Administration
             </span>
           </div>
@@ -54,7 +54,7 @@ export default function AdminSidebar({ isMobileOpen, onCloseMobile }: AdminSideb
 
       {/* Navigation Menu */}
       <nav className="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
-        <div className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
+        <div className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">
           Management Modules
         </div>
         {navLinks.map((item) => {
@@ -91,7 +91,7 @@ export default function AdminSidebar({ isMobileOpen, onCloseMobile }: AdminSideb
           </span>
           <ExternalLink className="w-3.5 h-3.5" />
         </Link>
-        <div className="mt-3 px-3 text-[10px] text-slate-500">
+        <div className="mt-3 px-3 text-xs text-slate-400">
           Visakhapatnam, AP, India
         </div>
       </div>

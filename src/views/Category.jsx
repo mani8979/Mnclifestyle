@@ -147,7 +147,7 @@ export default function Category({ initialCategory, initialProducts, allCategori
 
   return (
     <div className="pb-24 bg-[#F8F0E8]/40">
-      
+
       {/* 1. Category Hero Banner */}
       <div className="bg-[#211710] text-[#F8F0E8] py-12 sm:py-16 relative overflow-hidden border-b border-[#49301F]">
         {/* Subtle Background Ambience */}
@@ -213,19 +213,18 @@ export default function Category({ initialCategory, initialProducts, allCategori
 
         {/* Filter, Sort & Count Bar */}
         <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E9D8C5] shadow-2xs mb-8">
-          
+
           {/* Top Row: Pill Filters on Desktop & Mobile Filter Toggle */}
           <div className="flex items-center justify-between gap-4">
-            
+
             {/* Desktop Subcategory Pills */}
             <div className="hidden lg:flex items-center flex-wrap gap-2">
               <button
                 onClick={() => setSelectedSubcategory('all')}
-                className={`px-4 py-2 rounded-full text-xs uppercase tracking-wider font-semibold transition-all ${
-                  selectedSubcategory === 'all'
+                className={`px-4 py-2 rounded-full text-xs uppercase tracking-wider font-semibold transition-all ${selectedSubcategory === 'all'
                     ? 'bg-[#211710] text-[#D69A4B] shadow-xs'
                     : 'bg-[#F8F0E8] text-[#211A15] hover:bg-[#E9D8C5] border border-[#E9D8C5]'
-                }`}
+                  }`}
               >
                 All {category.name}
               </button>
@@ -233,11 +232,10 @@ export default function Category({ initialCategory, initialProducts, allCategori
                 <button
                   key={sub}
                   onClick={() => setSelectedSubcategory(sub)}
-                  className={`px-4 py-2 rounded-full text-xs uppercase tracking-wider font-semibold transition-all ${
-                    selectedSubcategory === sub
+                  className={`px-4 py-2 rounded-full text-xs uppercase tracking-wider font-semibold transition-all ${selectedSubcategory === sub
                       ? 'bg-[#211710] text-[#D69A4B] shadow-xs'
                       : 'bg-[#F8F0E8] text-[#211A15] hover:bg-[#E9D8C5] border border-[#E9D8C5]'
-                  }`}
+                    }`}
                 >
                   {sub}
                 </button>
@@ -299,17 +297,16 @@ export default function Category({ initialCategory, initialProducts, allCategori
           {/* Desktop Color Filter Row */}
           {availableColors.length > 0 && (
             <div className="hidden lg:flex items-center flex-wrap gap-2 pt-3 mt-3 border-t border-[#E9D8C5]/60">
-              <span className="text-[11px] uppercase tracking-wider font-semibold text-[#766B61] mr-1">
+              <span className="text-xs uppercase tracking-wider font-semibold text-[#665E57] mr-1">
                 Colour:
               </span>
               <button
                 type="button"
                 onClick={() => setSelectedColor('all')}
-                className={`px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
-                  selectedColor === 'all'
+                className={`px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${selectedColor === 'all'
                     ? 'bg-[#211710] text-white'
                     : 'bg-[#F8F0E8] text-[#211A15] hover:bg-[#E9D8C5] border border-[#E9D8C5]'
-                }`}
+                  }`}
               >
                 All Colours
               </button>
@@ -320,18 +317,17 @@ export default function Category({ initialCategory, initialProducts, allCategori
                     key={col.key}
                     type="button"
                     onClick={() => setSelectedColor(active ? 'all' : col.key)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-all cursor-pointer border ${
-                      active
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-all cursor-pointer border ${active
                         ? 'bg-white border-[#007185] ring-2 ring-[#007185]/20 text-[#211710] font-semibold'
                         : 'bg-white border-[#E9D8C5] text-[#211A15] hover:border-[#211710]/40'
-                    }`}
+                      }`}
                   >
                     <span
                       className="w-3 h-3 rounded-full border border-black/20 shrink-0"
                       style={{ backgroundColor: col.hex }}
                     />
                     <span>{col.name}</span>
-                    <span className="text-[10px] text-[#766B61]">({col.count})</span>
+                    <span className="text-xs text-[#665E57]">({col.count})</span>
                   </button>
                 );
               })}
@@ -482,7 +478,7 @@ export default function Category({ initialCategory, initialProducts, allCategori
                   className="object-cover transition-transform duration-500 group-hover:scale-105 brightness-90 group-hover:brightness-95"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#211710]/85 via-transparent to-transparent flex flex-col justify-end p-5 text-white">
-                  <span className="text-[10px] uppercase tracking-widest text-[#D69A4B] font-semibold">Category</span>
+                  <span className="text-xs uppercase tracking-widest text-[#D69A4B] font-semibold">Category</span>
                   <h4 className="font-serif text-xl text-white group-hover:text-[#D69A4B] transition-colors">
                     <FormattedTitle text={c.name} />
                   </h4>
@@ -522,11 +518,10 @@ export default function Category({ initialCategory, initialProducts, allCategori
               <div className="flex flex-wrap gap-2">
                 <button
                   onClick={() => setSelectedSubcategory('all')}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
-                    selectedSubcategory === 'all'
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${selectedSubcategory === 'all'
                       ? 'bg-[#211710] text-[#D69A4B]'
                       : 'bg-white text-[#211A15] border border-[#E9D8C5]'
-                  }`}
+                    }`}
                 >
                   All {category.name}
                 </button>
@@ -534,11 +529,10 @@ export default function Category({ initialCategory, initialProducts, allCategori
                   <button
                     key={sub}
                     onClick={() => setSelectedSubcategory(sub)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
-                      selectedSubcategory === sub
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${selectedSubcategory === sub
                         ? 'bg-[#211710] text-[#D69A4B]'
                         : 'bg-white text-[#211A15] border border-[#E9D8C5]'
-                    }`}
+                      }`}
                   >
                     {sub}
                   </button>
@@ -556,11 +550,10 @@ export default function Category({ initialCategory, initialProducts, allCategori
                   <button
                     type="button"
                     onClick={() => setSelectedColor('all')}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
-                      selectedColor === 'all'
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${selectedColor === 'all'
                         ? 'bg-[#211710] text-[#D69A4B]'
                         : 'bg-white text-[#211A15] border border-[#E9D8C5]'
-                    }`}
+                      }`}
                   >
                     All Colours
                   </button>
@@ -571,11 +564,10 @@ export default function Category({ initialCategory, initialProducts, allCategori
                         key={col.key}
                         type="button"
                         onClick={() => setSelectedColor(active ? 'all' : col.key)}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
-                          active
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${active
                             ? 'bg-[#211710] text-[#D69A4B]'
                             : 'bg-white text-[#211A15] border border-[#E9D8C5]'
-                        }`}
+                          }`}
                       >
                         <span
                           className="w-2.5 h-2.5 rounded-full border border-black/20 shrink-0"
@@ -591,13 +583,13 @@ export default function Category({ initialCategory, initialProducts, allCategori
 
             {/* Price Range */}
             <div className="mb-6">
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#766B61] block mb-2">
+              <label className="text-xs font-semibold uppercase tracking-wider text-[#665E57] block mb-2">
                 Price Range
               </label>
               <select
                 value={selectedPriceRange}
                 onChange={(e) => setSelectedPriceRange(e.target.value)}
-                className="w-full bg-white border border-[#E9D8C5] rounded-xl px-3 py-2 text-xs text-[#211A15] focus:outline-none focus:border-[#D69A4B]"
+                className="w-full bg-white border border-[#E9D8C5] rounded-xl px-3 py-2 text-base sm:text-xs text-[#211A15] focus:outline-none focus:border-[#855214]"
               >
                 <option value="all">All Prices</option>
                 <option value="under-50k">Under ₹50,000</option>
@@ -608,13 +600,13 @@ export default function Category({ initialCategory, initialProducts, allCategori
 
             {/* Sort Option */}
             <div className="mb-8">
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#766B61] block mb-2">
+              <label className="text-xs font-semibold uppercase tracking-wider text-[#665E57] block mb-2">
                 Sort By
               </label>
               <select
                 value={sortOption}
                 onChange={(e) => setSortOption(e.target.value)}
-                className="w-full bg-white border border-[#E9D8C5] rounded-xl px-3 py-2 text-xs text-[#211A15] focus:outline-none focus:border-[#D69A4B]"
+                className="w-full bg-white border border-[#E9D8C5] rounded-xl px-3 py-2 text-base sm:text-xs text-[#211A15] focus:outline-none focus:border-[#855214]"
               >
                 <option value="featured">Featured First</option>
                 <option value="price-low">Price: Low to High</option>

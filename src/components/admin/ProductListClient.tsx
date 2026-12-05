@@ -530,7 +530,7 @@ export default function ProductListClient({ initialCategories = [] }: ProductLis
                 setPage(1);
                 setSelectedProductIds([]);
               }}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:bg-white transition-colors"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-base sm:text-xs text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:bg-white transition-colors"
             />
           </div>
 
@@ -540,7 +540,7 @@ export default function ProductListClient({ initialCategories = [] }: ProductLis
               value={selectedCategory}
               onChange={(e) => handleCategoryChange(e.target.value)}
               aria-label="Filter products by category"
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:bg-white transition-colors"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-base sm:text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:bg-white transition-colors"
             >
               <option value="all">All Categories ({categories.length})</option>
               {categories.map((c: any) => {
@@ -560,7 +560,7 @@ export default function ProductListClient({ initialCategories = [] }: ProductLis
               value={selectedSubCategory}
               onChange={(e) => handleSubCategoryChange(e.target.value)}
               aria-label="Filter products by subcategory"
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:bg-white transition-colors"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-base sm:text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:bg-white transition-colors"
             >
               <option value="all">
                 {selectedCategory === 'all'
@@ -581,7 +581,7 @@ export default function ProductListClient({ initialCategories = [] }: ProductLis
               value={selectedStatus}
               onChange={(e) => handleStatusChange(e.target.value)}
               aria-label="Filter products by publication status"
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:bg-white transition-colors"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-base sm:text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:bg-white transition-colors"
             >
               <option value="all">All Products (Published & Drafts)</option>
               <option value="published">Published</option>
@@ -599,7 +599,7 @@ export default function ProductListClient({ initialCategories = [] }: ProductLis
               value={selectedSort}
               onChange={(e) => setSelectedSort(e.target.value)}
               aria-label="Sort products order"
-              className="bg-transparent border-0 text-slate-800 font-semibold focus:ring-0 cursor-pointer text-xs"
+              className="bg-transparent border-0 text-slate-800 font-semibold focus:ring-0 cursor-pointer text-base sm:text-xs"
             >
               <option value="updated-desc">Recently Updated</option>
               <option value="updated-asc">Oldest Updated</option>
@@ -866,7 +866,7 @@ export default function ProductListClient({ initialCategories = [] }: ProductLis
                             {formatINR(p.price)}
                           </span>
                           {isDiscounted && (
-                            <span className="text-[11px] text-slate-400 line-through">
+                            <span className="text-xs text-slate-500 line-through">
                               {formatINR(p.originalPrice!)}
                             </span>
                           )}
@@ -877,17 +877,17 @@ export default function ProductListClient({ initialCategories = [] }: ProductLis
                         {isPlaceholderImage && (
                           <span
                             title="Using shared default fallback image — replace with a real product photo before publishing"
-                            className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-300"
+                            className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-300"
                           >
                             Placeholder Image
                           </span>
                         )}
                         {p.isActive ? (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                             Published
                           </span>
                         ) : (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">
                             Draft
                           </span>
                         )}
@@ -1094,7 +1094,7 @@ export default function ProductListClient({ initialCategories = [] }: ProductLis
                             {formatINR(p.price)}
                           </div>
                           {isDiscounted && (
-                            <div className="text-[10px] text-slate-400 line-through">
+                            <div className="text-xs text-slate-500 line-through">
                               {formatINR(p.originalPrice!)}
                             </div>
                           )}
@@ -1103,11 +1103,11 @@ export default function ProductListClient({ initialCategories = [] }: ProductLis
                         {/* Status */}
                         <td className="py-3.5 px-4">
                           {p.isActive ? (
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                               Published
                             </span>
                           ) : (
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">
                               Draft
                             </span>
                           )}

@@ -429,14 +429,14 @@ export default function ProductImageUploader({
             <UploadCloud className="w-6 h-6" />
           </div>
 
-          <h3 className="font-serif text-base text-slate-900 font-normal mb-1">
+          <h3 className="font-sans text-base text-slate-900 font-bold mb-1">
             Direct Cloudinary Image Upload
           </h3>
-          <p className="text-xs text-slate-500 max-w-md mx-auto mb-3">
+          <p className="text-xs text-slate-600 max-w-md mx-auto mb-3">
             Drag and drop product photos here, or <span className="text-blue-600 font-medium underline">browse files</span>. Signed direct browser upload to Cloudinary.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] text-slate-400">
+          <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-slate-600">
             <span>Formats: JPG, PNG, WebP</span>
             <span>•</span>
             <span>Max file size: 8 MB</span>

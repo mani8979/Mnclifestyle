@@ -171,10 +171,13 @@ export default function Header({ categories: initialCategories }) {
             <div className="flex flex-col leading-none min-w-0">
               <span className="font-serif text-[13px] min-[375px]:text-[15px] sm:text-xl lg:text-[26px] tracking-tight whitespace-nowrap flex items-baseline gap-1 sm:gap-1.5">
                 <span className="font-semibold text-[#211A15]">MNC</span>
-                <span className="font-medium text-[#C88A3B]">LIFE STYLE</span>
+                <span className="font-medium text-[#855214]">LIFE STYLE</span>
                 <span className="font-semibold text-[#211A15]">DAMRO</span>
               </span>
-              <span className="text-[6.5px] min-[375px]:text-[7.5px] sm:text-[9px] lg:text-[10.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[#4A433D] font-sans font-medium mt-0.5 sm:mt-1 whitespace-nowrap truncate">
+              <span className="sm:hidden text-[11px] uppercase tracking-[0.1em] text-[#4A433D] font-sans font-medium mt-0.5 whitespace-nowrap">
+                Luxury Furniture
+              </span>
+              <span className="hidden sm:block text-xs uppercase tracking-[0.16em] text-[#4A433D] font-sans font-medium mt-1 whitespace-nowrap truncate">
                 Furniture &amp; Contemporary Living
               </span>
             </div>
@@ -188,7 +191,7 @@ export default function Header({ categories: initialCategories }) {
           <NavLink
             to="/"
             onMouseEnter={closeShopDropdown}
-            className="relative py-2 text-sm font-semibold tracking-[0.14em] uppercase text-[#211A15] hover:text-[#D69A4B] transition-colors"
+            className="relative py-2 text-sm font-semibold tracking-[0.14em] uppercase text-[#211A15] hover:text-[#855214] transition-colors"
           >
             <span>HOME</span>
             {isHomeActive && (
@@ -210,7 +213,7 @@ export default function Header({ categories: initialCategories }) {
               aria-expanded={isShopOpen}
               aria-haspopup="true"
               className={`relative flex items-center gap-1.5 py-2 text-sm font-semibold tracking-[0.14em] uppercase transition-colors ${
-                isShopActive ? 'text-[#211A15]' : 'text-[#211A15] hover:text-[#D69A4B]'
+                isShopActive ? 'text-[#211A15]' : 'text-[#211A15] hover:text-[#855214]'
               }`}
             >
               <span>SHOP</span>
@@ -238,13 +241,13 @@ export default function Header({ categories: initialCategories }) {
                 >
                   {/* Shop by Category Header */}
                   <div className="flex items-center justify-between pb-2.5 mb-3.5 border-b border-[#E9D8C5]/60">
-                    <span className="text-[11px] uppercase tracking-[0.2em] text-[#855214] font-bold">
+                    <span className="text-xs uppercase tracking-[0.2em] text-[#855214] font-bold">
                       Shop by Category
                     </span>
                     <Link
                       to="/shop"
                       onClick={() => setIsShopOpen(false)}
-                      className="text-xs font-semibold text-[#211A15] hover:text-[#D69A4B] transition-colors inline-flex items-center gap-1"
+                      className="text-xs font-semibold text-[#211A15] hover:text-[#855214] transition-colors inline-flex items-center gap-1"
                     >
                       <span>Explore All Categories</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -259,12 +262,12 @@ export default function Header({ categories: initialCategories }) {
                         to={item.path}
                         onClick={() => setIsShopOpen(false)}
                         role="menuitem"
-                        className="px-3.5 py-2.5 rounded-xl text-xs font-medium text-[#211A15] hover:bg-[#F8F0E8] hover:text-[#D69A4B] transition-all group/item block border border-transparent hover:border-[#E9D8C5]/60"
+                        className="px-3.5 py-2.5 rounded-xl text-xs font-medium text-[#211A15] hover:bg-[#F8F0E8] hover:text-[#855214] transition-all group/item block border border-transparent hover:border-[#E9D8C5]/60"
                       >
-                        <span className="font-semibold block text-[#211A15] group-hover/item:text-[#D69A4B] transition-colors text-[13px]">
+                        <span className="font-semibold block text-[#211A15] group-hover/item:text-[#855214] transition-colors text-[13px]">
                           {item.label}
                         </span>
-                        <span className="text-[11px] text-[#77736D] truncate block mt-0.5 font-sans">
+                        <span className="text-xs text-[#665E57] truncate block mt-0.5 font-sans">
                           {item.desc}
                         </span>
                       </Link>
@@ -272,9 +275,9 @@ export default function Header({ categories: initialCategories }) {
                   </div>
 
                   {/* Mega Menu Bottom Bar */}
-                  <div className="mt-4 pt-3.5 border-t border-[#E9D8C5]/60 flex items-center justify-between">
-                    <span className="text-[11px] text-[#77736D] font-sans">
-                      Handcrafted solid wood & stone furniture tailored for Indian homes.
+                  <div className="mt-4 pt-3.5 border-t border-[#E9D8C5]/60 flex items-center justify-between gap-3">
+                    <span className="text-xs text-[#665E57] font-sans">
+                      Handcrafted solid wood &amp; stone furniture tailored for Indian homes.
                     </span>
                     <Link
                       to="/shop"
@@ -298,7 +301,7 @@ export default function Header({ categories: initialCategories }) {
             onMouseEnter={closeShopDropdown}
             className={({ isActive }) =>
               `relative py-2 text-sm font-semibold tracking-[0.14em] uppercase transition-colors ${
-                isActive ? 'text-[#211A15]' : 'text-[#211A15] hover:text-[#D69A4B]'
+                isActive ? 'text-[#211A15]' : 'text-[#211A15] hover:text-[#855214]'
               }`
             }
           >
@@ -318,7 +321,7 @@ export default function Header({ categories: initialCategories }) {
             onMouseEnter={closeShopDropdown}
             className={({ isActive }) =>
               `relative py-2 text-sm font-semibold tracking-[0.14em] uppercase transition-colors ${
-                isActive ? 'text-[#211A15]' : 'text-[#211A15] hover:text-[#D69A4B]'
+                isActive ? 'text-[#211A15]' : 'text-[#211A15] hover:text-[#855214]'
               }`
             }
           >
@@ -366,13 +369,13 @@ export default function Header({ categories: initialCategories }) {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 pb-3 border-b border-[#E9D8C5] flex items-center justify-between">
-              <span className="text-xs uppercase tracking-widest text-[#D69A4B] font-semibold">
+              <span className="text-xs uppercase tracking-widest text-[#855214] font-semibold">
                 Explore MNC LifeStyle
               </span>
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="p-1 text-[#77736D] hover:text-[#211A15]"
+                className="p-1 text-[#665E57] hover:text-[#211A15]"
                 aria-label="Close menu"
               >
                 <X className="w-4 h-4" />
@@ -380,7 +383,7 @@ export default function Header({ categories: initialCategories }) {
             </div>
 
             {/* Mobile Navigation Links */}
-            <nav className="flex flex-col space-y-2 flex-1">
+            <nav className="flex flex-col space-y-2 flex-1 font-sans">
               
               {/* 1. HOME */}
               <NavLink
@@ -390,15 +393,15 @@ export default function Header({ categories: initialCategories }) {
                   setIsMobileShopOpen(false);
                 }}
                 className={({ isActive }) =>
-                  `min-h-[46px] text-sm font-serif tracking-wide px-3.5 py-2.5 rounded-xl flex items-center justify-between transition-colors ${
+                  `min-h-[46px] text-sm font-sans tracking-wide px-3.5 py-2.5 rounded-xl flex items-center justify-between transition-colors ${
                     isActive
-                      ? 'text-[#D69A4B] font-semibold bg-[#E9D8C5]/40 border-l-2 border-[#D69A4B]'
-                      : 'text-[#211A15] hover:text-[#D69A4B] hover:bg-[#E9D8C5]/20'
+                      ? 'text-[#855214] font-semibold bg-[#E9D8C5]/40 border-l-2 border-[#855214]'
+                      : 'text-[#211A15] hover:text-[#855214] hover:bg-[#E9D8C5]/20'
                   }`
                 }
               >
                 <span className="uppercase tracking-wider font-semibold">Home</span>
-                <ArrowRight className="w-4 h-4 text-[#77736D]/60" />
+                <ArrowRight className="w-4 h-4 text-[#665E57]" />
               </NavLink>
 
               {/* 2. SHOP (Link to /shop + optional category accordion toggle) */}
@@ -406,8 +409,8 @@ export default function Header({ categories: initialCategories }) {
                 <div
                   className={`min-h-[46px] rounded-xl flex items-center justify-between transition-colors ${
                     isShopActive || isMobileShopOpen
-                      ? 'text-[#D69A4B] font-semibold bg-[#E9D8C5]/40 border-l-2 border-[#D69A4B]'
-                      : 'text-[#211A15] hover:text-[#D69A4B] hover:bg-[#E9D8C5]/20'
+                      ? 'text-[#855214] font-semibold bg-[#E9D8C5]/40 border-l-2 border-[#855214]'
+                      : 'text-[#211A15] hover:text-[#855214] hover:bg-[#E9D8C5]/20'
                   }`}
                 >
                   <Link
@@ -417,7 +420,7 @@ export default function Header({ categories: initialCategories }) {
                       setIsMobileMenuOpen(false);
                       setIsMobileShopOpen(false);
                     }}
-                    className="flex-1 text-sm font-serif tracking-wide px-3.5 py-2.5 uppercase font-semibold"
+                    className="flex-1 text-sm font-sans tracking-wide px-3.5 py-2.5 uppercase font-semibold"
                   >
                     Shop
                   </Link>
@@ -430,7 +433,7 @@ export default function Header({ categories: initialCategories }) {
                     className="px-3.5 py-2.5 flex items-center justify-center"
                   >
                     <ChevronDown
-                      className={`w-4 h-4 text-[#D69A4B] transition-transform duration-200 ${
+                      className={`w-4 h-4 text-[#855214] transition-transform duration-200 ${
                         isMobileShopOpen ? 'rotate-180' : ''
                       }`}
                     />
@@ -439,12 +442,12 @@ export default function Header({ categories: initialCategories }) {
 
                 {/* Mobile Shop Accordion Panel */}
                 {isMobileShopOpen && (
-                  <div className="mt-1.5 ml-2 pl-3 py-2 border-l-2 border-[#D69A4B]/60 space-y-3 bg-[#E9D8C5]/25 rounded-r-xl animate-in slide-in-from-top-2 duration-200">
+                  <div className="mt-1.5 ml-2 pl-3 py-2 border-l-2 border-[#855214]/50 space-y-3 bg-[#E9D8C5]/25 rounded-r-xl animate-in slide-in-from-top-2 duration-200">
                     
                     {/* Section 1: Shop by Category */}
                     <div>
                       <div className="px-3 py-1 mb-1">
-                        <span className="text-[10px] uppercase tracking-widest text-[#855214] font-bold">
+                        <span className="text-xs uppercase tracking-widest text-[#855214] font-bold">
                           Shop by Category
                         </span>
                       </div>
@@ -457,10 +460,10 @@ export default function Header({ categories: initialCategories }) {
                               setIsMobileMenuOpen(false);
                               setIsMobileShopOpen(false);
                             }}
-                            className="min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-medium text-[#211A15] hover:bg-white hover:text-[#D69A4B] transition-colors flex items-center justify-between"
+                            className="min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-medium text-[#211A15] hover:bg-white hover:text-[#855214] transition-colors flex items-center justify-between"
                           >
                             <span className="font-semibold">{item.label}</span>
-                            <span className="text-[10px] text-[#77736D]">&rarr;</span>
+                            <span className="text-xs text-[#665E57]">&rarr;</span>
                           </Link>
                         ))}
                       </div>
@@ -491,15 +494,15 @@ export default function Header({ categories: initialCategories }) {
                   setIsMobileShopOpen(false);
                 }}
                 className={({ isActive }) =>
-                  `min-h-[46px] text-sm font-serif tracking-wide px-3.5 py-2.5 rounded-xl flex items-center justify-between transition-colors ${
+                  `min-h-[46px] text-sm font-sans tracking-wide px-3.5 py-2.5 rounded-xl flex items-center justify-between transition-colors ${
                     isActive
-                      ? 'text-[#D69A4B] font-semibold bg-[#E9D8C5]/40 border-l-2 border-[#D69A4B]'
-                      : 'text-[#211A15] hover:text-[#D69A4B] hover:bg-[#E9D8C5]/20'
+                      ? 'text-[#855214] font-semibold bg-[#E9D8C5]/40 border-l-2 border-[#855214]'
+                      : 'text-[#211A15] hover:text-[#855214] hover:bg-[#E9D8C5]/20'
                   }`
                 }
               >
                 <span className="uppercase tracking-wider font-semibold">About Us</span>
-                <ArrowRight className="w-4 h-4 text-[#77736D]/60" />
+                <ArrowRight className="w-4 h-4 text-[#665E57]" />
               </NavLink>
 
               {/* 4. CONTACT */}
@@ -510,15 +513,15 @@ export default function Header({ categories: initialCategories }) {
                   setIsMobileShopOpen(false);
                 }}
                 className={({ isActive }) =>
-                  `min-h-[46px] text-sm font-serif tracking-wide px-3.5 py-2.5 rounded-xl flex items-center justify-between transition-colors ${
+                  `min-h-[46px] text-sm font-sans tracking-wide px-3.5 py-2.5 rounded-xl flex items-center justify-between transition-colors ${
                     isActive
-                      ? 'text-[#D69A4B] font-semibold bg-[#E9D8C5]/40 border-l-2 border-[#D69A4B]'
-                      : 'text-[#211A15] hover:text-[#D69A4B] hover:bg-[#E9D8C5]/20'
+                      ? 'text-[#855214] font-semibold bg-[#E9D8C5]/40 border-l-2 border-[#855214]'
+                      : 'text-[#211A15] hover:text-[#855214] hover:bg-[#E9D8C5]/20'
                   }`
                 }
               >
                 <span className="uppercase tracking-wider font-semibold">Contact</span>
-                <ArrowRight className="w-4 h-4 text-[#77736D]/60" />
+                <ArrowRight className="w-4 h-4 text-[#665E57]" />
               </NavLink>
 
               <div className="pt-4 mt-4 border-t border-[#E9D8C5]">

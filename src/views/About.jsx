@@ -128,21 +128,21 @@ export default function About() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 text-center border-t border-white/10 pt-8 sm:pt-10">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 text-center border-t border-white/10 pt-8 sm:pt-10">
             <div>
               <span className="font-serif text-3xl sm:text-4xl font-light text-[#D69A4B]">100%</span>
               <p className="text-xs font-semibold uppercase tracking-wider text-white mt-1">Kiln-Dried Hardwood</p>
-              <p className="text-[11px] text-[#E9D8C5]/70 mt-1">Prevents warping, splitting, and joint tension over decades</p>
+              <p className="text-xs text-[#E9D8C5]/80 mt-1">Prevents warping, splitting, and joint tension over decades</p>
             </div>
             <div>
               <span className="font-serif text-3xl sm:text-4xl font-light text-[#D69A4B]">10-Year</span>
               <p className="text-xs font-semibold uppercase tracking-wider text-white mt-1">Craftsmanship Guarantee</p>
-              <p className="text-[11px] text-[#E9D8C5]/70 mt-1">Hardwood mortise-and-tenon structural framing policy</p>
+              <p className="text-xs text-[#E9D8C5]/80 mt-1">Hardwood mortise-and-tenon structural framing policy</p>
             </div>
             <div>
               <span className="font-serif text-3xl sm:text-4xl font-light text-[#D69A4B]">Zero</span>
               <p className="text-xs font-semibold uppercase tracking-wider text-white mt-1">Particleboard or MDF</p>
-              <p className="text-[11px] text-[#E9D8C5]/70 mt-1">Only authentic structural timbers and honed geological stones</p>
+              <p className="text-xs text-[#E9D8C5]/80 mt-1">Only authentic structural timbers and honed geological stones</p>
             </div>
           </div>
         </ScrollReveal>
@@ -152,7 +152,7 @@ export default function About() {
           <h3 className="font-serif text-2xl sm:text-3xl text-[#211A15] font-medium mb-3">
             Experience MNC LifeStyle in Person
           </h3>
-          <p className="text-xs sm:text-sm text-[#766B61] mb-6 sm:mb-8 font-sans">
+          <p className="text-xs sm:text-sm text-[#665E57] mb-6 sm:mb-8 font-sans">
             Visit our Flagship Experience Centre in Visakhapatnam or connect directly with our interior styling consultants on WhatsApp.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
@@ -160,7 +160,7 @@ export default function About() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto px-8 py-3.5 bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs uppercase tracking-widest font-bold rounded-xl transition-colors shadow-soft flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-8 py-3.5 bg-[#117A38] hover:bg-[#0D622D] text-white text-xs uppercase tracking-widest font-bold rounded-xl transition-colors shadow-soft flex items-center justify-center gap-2"
             >
               <MessageCircle className="w-4 h-4 fill-current" />
               <span>Chat on WhatsApp</span>

@@ -102,7 +102,7 @@ export default function Footer({ categories: initialCategories = [] }) {
               <span className="font-serif text-2xl tracking-[0.16em] font-medium text-white uppercase block">
                 MNC <span className="font-light italic text-[#D69A4B]">LifeStyle</span>
               </span>
-              <span className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#E9D8C5] font-sans block mt-1">
+              <span className="text-xs uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[#E9D8C5] font-sans block mt-1">
                 FURNITURE & CONTEMPORARY LIVING
               </span>
             </div>

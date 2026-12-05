@@ -258,8 +258,8 @@ export default function Home({ initialProducts, initialCategories }) {
                   </div>
                   <div className="pt-4 border-t border-[#E9D8C5]/60">
                     <h4 className="font-serif text-base font-semibold text-[#211A15]">{t.name}</h4>
-                    <p className="text-xs text-[#D69A4B] font-medium">{t.location}</p>
-                    <p className="text-[11px] text-[#77736D] mt-1">Selected Piece: {t.piece}</p>
+                    <p className="text-xs text-[#855214] font-semibold">{t.location}</p>
+                    <p className="text-xs text-[#665E57] mt-1">Selected Piece: {t.piece}</p>
                   </div>
                 </div>
               </ScrollReveal>
@@ -286,7 +286,7 @@ export default function Home({ initialProducts, initialCategories }) {
                 href={whatsappConsultationUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto px-8 py-4 bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs uppercase tracking-widest font-bold rounded-lg transition-colors flex items-center justify-center gap-2 shadow-md"
+                className="w-full sm:w-auto px-8 py-4 bg-[#117A38] hover:bg-[#0D622D] text-white text-xs uppercase tracking-widest font-bold rounded-lg transition-colors flex items-center justify-center gap-2 shadow-md"
               >
                 <MessageCircle className="w-4 h-4 fill-current" />
                 <span>Chat on WhatsApp (+91 87909 43457)</span>

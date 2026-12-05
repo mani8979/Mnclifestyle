@@ -24,7 +24,7 @@ export default function CategoryGrid({ categories: customCategories }) {
         </div>
         <Link
           to="/shop"
-          className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold text-[#211A15] hover:text-[#D69A4B] transition-colors pb-0.5 border-b border-[#211A15]/40 hover:border-[#D69A4B]"
+          className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold text-[#211A15] hover:text-[#855214] transition-colors pb-0.5 border-b border-[#211A15]/40 hover:border-[#855214]"
         >
           <span>Explore All Categories</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -60,7 +60,7 @@ export default function CategoryGrid({ categories: customCategories }) {
 
                 {/* Category Name */}
                 <div className="px-2.5 py-2.5 sm:px-3 sm:py-3 flex-1 flex items-center justify-center">
-                  <h3 className="font-serif text-sm sm:text-[15px] font-semibold text-[#211A15] text-center group-hover:text-[#D69A4B] transition-colors leading-tight">
+                  <h3 className="font-serif text-sm sm:text-[15px] font-semibold text-[#211A15] text-center group-hover:text-[#855214] transition-colors leading-tight">
                     <FormattedTitle text={cat.name} />
                   </h3>
                 </div>

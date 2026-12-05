@@ -24,7 +24,7 @@ export default function SectionHeading({
     >
       <div className={isCenter ? '' : 'max-w-2xl'}>
         {subtitle && (
-          <span className={`text-[11px] md:text-xs font-semibold uppercase tracking-[0.25em] block mb-2.5 ${
+          <span className={`text-xs font-semibold uppercase tracking-[0.22em] block mb-2.5 ${
             dark ? 'text-bronze-light' : 'text-bronze'
           }`}>
             {subtitle}

@@ -203,15 +203,15 @@ export default function ProductDetails({ initialProduct, initialRelatedProducts 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* 1. Compact Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="flex items-center space-x-1.5 sm:space-x-2 text-xs text-[#766B61] mb-2.5 sm:mb-3.5 overflow-x-auto whitespace-nowrap pb-1 no-scrollbar">
+        <nav aria-label="Breadcrumb" className="flex items-center space-x-1.5 sm:space-x-2 text-xs text-[#665E57] mb-2.5 sm:mb-3.5 overflow-x-auto whitespace-nowrap pb-1 no-scrollbar">
           <Link to="/" className="hover:text-[#211710] transition-colors shrink-0">Home</Link>
-          <span className="text-[#DDD3C4]">/</span>
+          <span aria-hidden="true" className="text-[#8E8880]">/</span>
           <Link to="/shop" className="hover:text-[#211710] transition-colors shrink-0">Furniture</Link>
-          <span className="text-[#DDD3C4]">/</span>
+          <span aria-hidden="true" className="text-[#8E8880]">/</span>
           <Link to={`/category/${product.category}`} className="hover:text-[#211710] transition-colors shrink-0">
             {product.categoryLabel}
           </Link>
-          <span className="text-[#DDD3C4]">/</span>
+          <span aria-hidden="true" className="text-[#8E8880]">/</span>
           <span className="text-[#211710] font-medium truncate max-w-[150px] sm:max-w-none">{product.name}</span>
         </nav>
 
@@ -270,12 +270,12 @@ export default function ProductDetails({ initialProduct, initialRelatedProducts 
             
             {/* 1. Product Category and Badge (prevents multi-word badges wrapping onto 2 stacked lines on 360px mobile) */}
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 mb-1.5">
-              <span className="text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.2em] font-bold text-[#855214] min-w-0 leading-snug">
+              <span className="text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em] font-bold text-[#855214] min-w-0 leading-snug">
                 {product.categoryLabel}
                 {product.subCategory && ` — ${product.subCategory}`}
               </span>
               {product.badge && (
-                <span className="inline-flex items-center whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full bg-[#211710] text-[#D69A4B] text-[10px] font-semibold uppercase tracking-wider leading-none">
+                <span className="inline-flex items-center whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full bg-[#211710] text-[#D69A4B] text-[11px] font-semibold uppercase tracking-wider leading-none">
                   {product.badge}
                 </span>
               )}
@@ -283,35 +283,35 @@ export default function ProductDetails({ initialProduct, initialRelatedProducts 
 
             {/* 2. Product Title & Quick Share Button */}
             <div className="flex items-start justify-between gap-3 mb-2">
-              <h1 className="font-serif text-2xl sm:text-[26px] lg:text-[28px] text-[#211710] font-normal tracking-tight leading-[1.25] [text-wrap:balance] hyphens-none [font-variant-numeric:lining-nums]">
+              <h1 className="font-serif text-[26px] sm:text-3xl lg:text-[34px] text-[#211710] font-medium tracking-tight leading-[1.2] [text-wrap:balance] hyphens-none [font-variant-numeric:lining-nums]">
                 <FormattedTitle text={formatBalancedTitle(product.name)} />
               </h1>
               <ShareProductButton product={product} variant="icon" className="shrink-0 mt-0.5" />
             </div>
 
             {/* 3. Rating and Customer Reviews */}
-            <div className="flex items-center gap-2 text-xs text-[#766B61] mb-2 sm:mb-2.5">
+            <div className="flex items-center gap-2 text-xs text-[#665E57] mb-2.5 sm:mb-3">
               <div className="flex items-center gap-1 text-[#D69A4B]">
                 <Star className="w-3.5 h-3.5 fill-[#D69A4B]" />
                 <span className="font-semibold text-[#211710]">{product.rating || '4.9'}</span>
               </div>
-              <span className="text-[#DDD3C4]">|</span>
-              <a href="#customer-reviews" className="hover:text-[#D69A4B] transition-colors underline decoration-[#D69A4B]/40 underline-offset-2">
+              <span aria-hidden="true" className="text-[#8E8880]">|</span>
+              <a href="#customer-reviews" className="hover:text-[#855214] transition-colors underline decoration-[#855214]/40 underline-offset-2">
                 {product.reviewsCount || '38'} Genuine Reviews
               </a>
             </div>
 
             {/* Current Price, MRP, and Savings */}
-            <div className="mb-2.5 sm:mb-3 pb-2.5 border-b border-[#E9D8C5]">
-              <span className="text-[10px] uppercase tracking-widest text-[#766B61] font-semibold block mb-0.5">
+            <div className="mb-3 sm:mb-3.5 pb-3 border-b border-[#E9D8C5]">
+              <span className="text-xs uppercase tracking-widest text-[#665E57] font-semibold block mb-1">
                 PRICE
               </span>
               <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
-                <span className="font-sans font-bold tabular-nums text-2xl sm:text-3xl lg:text-[34px] text-[#211710] tracking-tight leading-none">
+                <span className="font-sans font-bold tabular-nums text-2xl sm:text-3xl lg:text-[32px] text-[#211710] tracking-tight leading-none">
                   {formatINR(effectivePrice)}
                 </span>
                 {effectiveOriginalPrice > effectivePrice && (
-                  <span className="text-xs sm:text-sm text-[#766B61] line-through font-sans tabular-nums">
+                  <span className="text-xs sm:text-sm text-[#6B6056] line-through font-sans tabular-nums">
                     MRP {formatINR(effectiveOriginalPrice)}
                   </span>
                 )}
@@ -321,7 +321,7 @@ export default function ProductDetails({ initialProduct, initialRelatedProducts 
                   </span>
                 )}
               </div>
-              <p className="text-[10.5px] text-[#766B61] mt-1">
+              <p className="text-xs text-[#665E57] mt-1.5 font-sans">
                 Price includes applicable GST. Complimentary white-glove placement in AP.
               </p>
               {isOutOfStock && (
@@ -364,7 +364,7 @@ export default function ProductDetails({ initialProduct, initialRelatedProducts 
                   className={`flex-1 min-w-0 h-12 px-4 sm:px-6 text-white text-[12px] sm:text-[13px] uppercase tracking-[0.06em] sm:tracking-wider font-bold rounded-xl transition-all duration-200 flex items-center justify-center gap-2 shadow-sm hover:shadow-md active:scale-[0.99] whitespace-nowrap ${
                     isOutOfStock
                       ? 'bg-[#49301F] hover:bg-[#211710]'
-                      : 'bg-[#169E49] hover:bg-[#12833C]'
+                      : 'bg-[#117A38] hover:bg-[#0D622D]'
                   }`}
                   title={isOutOfStock ? 'Check restock availability on WhatsApp' : 'Enquire directly on WhatsApp'}
                 >
@@ -446,13 +446,13 @@ export default function ProductDetails({ initialProduct, initialRelatedProducts 
             </div>
 
             {/* 10. Product Highlights */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 pt-3 border-t border-[#E9D8C5] text-xs text-[#766B61]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 pt-3 border-t border-[#E9D8C5] text-xs text-[#665E57]">
               <div className="flex items-center gap-2">
-                <Truck className="w-4 h-4 text-[#D69A4B] shrink-0" />
+                <Truck className="w-4 h-4 text-[#855214] shrink-0" />
                 <span>Pan-India Insured White-Glove Transit</span>
               </div>
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#D69A4B] shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-[#855214] shrink-0" />
                 <span>{product.warranty || '10-Year Craftsmanship Guarantee'}</span>
               </div>
             </div>
@@ -465,7 +465,7 @@ export default function ProductDetails({ initialProduct, initialRelatedProducts 
           <ScrollReveal as="section" className="mb-10 sm:mb-14 pt-4 sm:pt-6 border-t border-[#E9D8C5]">
             <div className="flex items-center justify-between mb-4 sm:mb-6">
               <div>
-                <span className="text-[10px] sm:text-xs uppercase tracking-widest text-[#D69A4B] font-bold block mb-1">
+                <span className="text-xs uppercase tracking-widest text-[#855214] font-bold block mb-1">
                   CURATED RECOMMENDATIONS
                 </span>
                 <h3 className="font-serif text-xl sm:text-2xl text-[#211710] font-medium">
@@ -474,7 +474,7 @@ export default function ProductDetails({ initialProduct, initialRelatedProducts 
               </div>
               <Link
                 to={`/category/${product.category}`}
-                className="text-xs font-semibold text-[#D69A4B] hover:text-[#211710] transition-colors hidden sm:inline-flex items-center gap-1"
+                className="text-xs font-semibold text-[#855214] hover:text-[#211710] transition-colors hidden sm:inline-flex items-center gap-1"
               >
                 <span>View Category</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -505,21 +505,21 @@ export default function ProductDetails({ initialProduct, initialRelatedProducts 
                         />
                       </div>
                       <div className="p-3 sm:p-4">
-                        <span className="text-[10px] uppercase tracking-wider text-[#D69A4B] font-semibold block mb-0.5 truncate">
+                        <span className="text-xs uppercase tracking-wider text-[#855214] font-semibold block mb-0.5 truncate">
                           {p.categoryLabel}
                         </span>
                         <h4
-                          className="font-serif text-xs sm:text-sm font-medium text-[#211710] group-hover:text-[#D69A4B] transition-colors line-clamp-1 block mb-1.5"
+                          className="font-sans text-sm font-semibold text-[#211710] group-hover:text-[#855214] transition-colors line-clamp-2 leading-snug mb-1.5"
                           title={p.name}
                         >
-                          <FormattedTitle text={p.name} />
+                          {p.name}
                         </h4>
                         <div className="flex flex-wrap items-baseline gap-1.5">
                           <span className="font-sans font-bold tabular-nums text-sm sm:text-base text-[#211710]">
                             {formatINR(p.price)}
                           </span>
                           {p.originalPrice && p.originalPrice > p.price && (
-                            <span className="text-[11px] text-[#766B61] line-through font-sans tabular-nums">
+                            <span className="text-xs text-[#6B6056] line-through font-sans tabular-nums">
                               {formatINR(p.originalPrice)}
                             </span>
                           )}
@@ -536,7 +536,7 @@ export default function ProductDetails({ initialProduct, initialRelatedProducts 
         {/* 16. Detailed Specifications & Craftsmanship in Expandable Accordions */}
         <ScrollReveal className="max-w-4xl mx-auto mb-12 sm:mb-16 bg-white rounded-2xl border border-[#E9D8C5] p-5 sm:p-8 lg:p-10 shadow-soft">
           <div className="text-center mb-6">
-            <span className="text-[10px] sm:text-xs uppercase tracking-widest text-[#D69A4B] font-bold block mb-1">
+            <span className="text-xs uppercase tracking-widest text-[#855214] font-bold block mb-1">
               ARCHITECTURAL INTEGRITY
             </span>
             <h3 className="font-serif text-xl sm:text-2xl text-[#211710] font-medium">
@@ -765,7 +765,7 @@ export default function ProductDetails({ initialProduct, initialRelatedProducts 
               <h4 className="text-xs sm:text-sm font-bold text-[#211710]">
                 {product.leadTime || 'White-Glove Placement Available'}
               </h4>
-              <p className="text-[11px] sm:text-xs text-[#766B61] mt-0.5">
+              <p className="text-xs text-[#665E57] mt-0.5">
                 Complimentary assembly across AP • Insured Pan-India transit
               </p>
             </div>
@@ -784,7 +784,7 @@ export default function ProductDetails({ initialProduct, initialRelatedProducts 
         <ScrollReveal as="section" id="customer-reviews" className="max-w-4xl mx-auto">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-[#E9D8C5]">
             <div>
-              <span className="text-[10px] sm:text-xs uppercase tracking-widest text-[#D69A4B] font-bold block mb-1">
+              <span className="text-xs uppercase tracking-widest text-[#855214] font-bold block mb-1">
                 VERIFIED INDIAN HOMEOWNERS
               </span>
               <h3 className="font-serif text-xl sm:text-2xl text-[#211710] font-medium">
@@ -814,7 +814,7 @@ export default function ProductDetails({ initialProduct, initialRelatedProducts 
                       <Star key={i} className="w-3.5 h-3.5 fill-[#D69A4B]" />
                     ))}
                   </div>
-                  <span className="text-[11px] text-[#766B61]">{r.date}</span>
+                  <span className="text-xs text-[#665E57]">{r.date}</span>
                 </div>
                 <h4 className="font-serif text-sm sm:text-base font-semibold text-[#211710] mb-1.5">
                   {r.title}
@@ -822,9 +822,9 @@ export default function ProductDetails({ initialProduct, initialRelatedProducts 
                 <p className="text-xs sm:text-sm text-[#49301F] leading-relaxed mb-3 font-sans">
                   "{r.comment}"
                 </p>
-                <div className="flex items-center justify-between text-xs text-[#766B61] pt-2 border-t border-[#E9D8C5]/50">
+                <div className="flex items-center justify-between text-xs text-[#665E57] pt-2 border-t border-[#E9D8C5]/50">
                   <span className="font-medium text-[#211710]">{r.author}</span>
-                  <span className="text-[11px] text-[#D69A4B]">{r.location}</span>
+                  <span className="text-xs text-[#855214] font-medium">{r.location}</span>
                 </div>
               </div>
             ))}
@@ -865,10 +865,10 @@ export default function ProductDetails({ initialProduct, initialRelatedProducts 
               href={whatsappEnquiryUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`flex items-center justify-center gap-1.5 px-3 sm:px-5 py-2.5 active:scale-95 text-white text-[11px] sm:text-xs font-bold uppercase tracking-wide sm:tracking-wider rounded-xl shadow-md transition-all shrink-0 whitespace-nowrap ${
+              className={`flex items-center justify-center gap-1.5 px-3 sm:px-5 py-2.5 active:scale-95 text-white text-xs font-bold uppercase tracking-wide sm:tracking-wider rounded-xl shadow-md transition-all shrink-0 whitespace-nowrap ${
                 isOutOfStock
                   ? 'bg-[#49301F] hover:bg-[#211710]'
-                  : 'bg-[#169E49] hover:bg-[#12833C]'
+                  : 'bg-[#117A38] hover:bg-[#0D622D]'
               }`}
               aria-label={`Enquire about ${product.name} on WhatsApp`}
             >

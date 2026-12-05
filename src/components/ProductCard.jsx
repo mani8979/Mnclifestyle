@@ -7,7 +7,6 @@ import { useScrollReveal } from '../hooks/useScrollReveal';
 import { slugify } from '../data/products';
 import { getSafeImageSrc, shouldUnoptimizeImage } from '../utils/image';
 import { getProductDisplaySwatches } from '../utils/colors';
-import FormattedTitle from './shared/FormattedTitle';
 import ShareProductButton from './ShareProductButton';
 
 export default function ProductCard({ product, index }) {
@@ -32,6 +31,9 @@ export default function ProductCard({ product, index }) {
   const productSlug = product.slug || slugify(product.name);
   const cardImageSrc = getSafeImageSrc(product.images?.[0]);
   const displaySwatches = getProductDisplaySwatches(product);
+  const normalizedName = String(product.name || '').trim().toLowerCase();
+  const normalizedDesc = String(product.shortDescription || '').trim().toLowerCase();
+  const hasDistinctDescription = Boolean(normalizedDesc && normalizedDesc !== normalizedName);
 
   return (
     <Link
@@ -60,51 +62,53 @@ export default function ProductCard({ product, index }) {
           <ShareProductButton product={product} variant="card" />
         </div>
 
-        {/* Mobile Badge Overlay (Bottom-Right, compact) */}
+        {/* Mobile Badge Overlay (Bottom-Right, high-contrast readable pill) */}
         {product.badge && (
-          <span className="sm:hidden absolute bottom-2 right-2 z-10 text-[9px] font-semibold uppercase tracking-wider text-white bg-[#D69A4B] px-2 py-0.5 rounded shadow-xs max-w-[calc(100%-16px)] whitespace-nowrap truncate">
+          <span className="sm:hidden absolute bottom-2 right-2 z-10 text-[11px] font-semibold uppercase tracking-wide text-white bg-[#855214] px-2.5 py-0.5 rounded-md shadow-xs max-w-[calc(100%-16px)] whitespace-nowrap truncate">
             {product.badge}
           </span>
         )}
       </div>
 
       {/* Product Information Container */}
-      <div className="p-2.5 sm:p-4 lg:p-5 flex-1 flex flex-col justify-between min-w-0">
+      <div className="p-3 sm:p-4 lg:p-5 flex-1 flex flex-col justify-between min-w-0">
         <div>
           {/* Desktop 2-badge / category row (hidden on mobile) */}
           <div className="hidden sm:flex items-center justify-between gap-1.5 mb-1.5">
-            <span className="text-[11px] uppercase tracking-wider font-semibold text-[#855214] truncate">
+            <span className="text-xs uppercase tracking-wider font-semibold text-[#855214] truncate">
               {product.categoryLabel || product.category}
             </span>
             {product.badge && (
-              <span className="text-[10px] font-medium uppercase tracking-wider text-[#77736D] bg-[#F8F0E8] px-1.5 py-0.5 rounded border border-[#E9D8C5]/80 shrink-0">
+              <span className="text-[11px] font-medium uppercase tracking-wider text-[#665E57] bg-[#F8F0E8] px-2 py-0.5 rounded border border-[#E9D8C5]/80 shrink-0">
                 {product.badge}
               </span>
             )}
           </div>
 
-          {/* Mobile Category (Ultra-compact single line) */}
-          <div className="sm:hidden mb-0.5">
-            <span className="text-[9px] uppercase tracking-wider font-semibold text-[#855214] block truncate">
+          {/* Mobile Category */}
+          <div className="sm:hidden mb-1">
+            <span className="text-xs uppercase tracking-wider font-semibold text-[#855214] block truncate">
               {product.categoryLabel || product.category}
             </span>
           </div>
 
-          {/* Product Name (Small & clean on mobile, Playfair Display on desktop) */}
-          <h3 className="font-serif text-[13px] sm:text-base lg:text-[17px] font-medium text-[#211A15] leading-snug group-hover:text-[#D69A4B] transition-colors line-clamp-2 sm:min-h-[3em]">
-            <FormattedTitle text={product.name} />
+          {/* Product Name — Scoped Modern Luxury: Clean scannable Inter 600 on cards */}
+          <h3 className="font-sans text-[14.5px] min-[375px]:text-[15px] sm:text-[15px] lg:text-base font-semibold text-[#211A15] leading-[1.38] tracking-normal group-hover:text-[#855214] transition-colors line-clamp-2 sm:min-h-[2.76em]">
+            {product.name}
           </h3>
 
-          {/* Short Product Description — Hidden on mobile, visible on sm and above */}
-          <p className="hidden sm:block text-xs sm:text-[13px] text-[#38302A] line-clamp-2 leading-[1.55] mt-1 font-sans h-[3.1em] overflow-hidden">
-            {product.shortDescription}
-          </p>
+          {/* Short Product Description — Shown on sm+ only when genuinely distinct from title */}
+          {hasDistinctDescription && (
+            <p className="hidden sm:block text-xs sm:text-[13px] text-[#665E57] line-clamp-2 leading-[1.5] mt-1.5 font-sans">
+              {product.shortDescription}
+            </p>
+          )}
 
-          {/* Available Finishes — Compact on mobile */}
-          <div className="h-4 sm:h-7 flex items-center gap-1.5 my-1 sm:my-2">
+          {/* Available Finishes */}
+          <div className="min-h-[22px] sm:min-h-[28px] flex items-center gap-1.5 my-1.5 sm:my-2">
             {displaySwatches.length > 0 ? (
               <>
-                <span className="hidden sm:inline-block text-[10px] text-[#77736D] font-medium uppercase tracking-wider">
+                <span className="hidden sm:inline-block text-xs text-[#665E57] font-medium">
                   {Array.isArray(product.colorVariants) && product.colorVariants.length > 1
                     ? 'Colours:'
                     : 'Finishes:'}
@@ -119,14 +123,14 @@ export default function ProductCard({ product, index }) {
                     />
                   ))}
                   {displaySwatches.length > 4 && (
-                    <span className="text-[10px] text-[#77736D] font-medium leading-none pl-0.5">
+                    <span className="text-xs text-[#665E57] font-medium leading-none pl-0.5">
                       +{displaySwatches.length - 4}
                     </span>
                   )}
                 </div>
               </>
             ) : (
-              <span className="text-[10px] text-[#77736D] italic truncate pr-1">
+              <span className="text-xs text-[#665E57] truncate pr-1">
                 {product.materials?.[0] || 'Handcrafted Timber'}
               </span>
             )}
@@ -134,37 +138,37 @@ export default function ProductCard({ product, index }) {
         </div>
 
         {/* Bottom Section: Price & CTA (pinned to bottom with mt-auto) */}
-        <div className="mt-auto pt-1.5 sm:pt-3.5 border-t border-[#E9D8C5]/50 sm:border-[#E9D8C5]/70">
-          <div className="space-y-0.5">
-            <span className="hidden sm:block text-[9px] sm:text-[10px] uppercase tracking-wider text-[#77736D] font-medium">
+        <div className="mt-auto pt-2 sm:pt-3.5 border-t border-[#E9D8C5]/60 sm:border-[#E9D8C5]/70">
+          <div className="space-y-1">
+            <span className="hidden sm:block text-xs uppercase tracking-wider text-[#665E57] font-medium">
               Selling Price
             </span>
 
             {/* Selling Price (prominent) + MRP struck-through + Discount */}
-            <div className="flex items-baseline flex-wrap gap-x-1.5 gap-y-0.5">
-              <span className="text-[14px] sm:text-xl lg:text-[22px] font-bold text-[#211710] font-sans tabular-nums tracking-tight leading-none">
+            <div className="flex items-baseline flex-wrap gap-x-2 gap-y-0.5">
+              <span className="text-base sm:text-xl lg:text-[22px] font-bold text-[#211710] font-sans tabular-nums tracking-tight leading-none">
                 {formatINR(product.price)}
               </span>
               {hasDiscount && (
-                <span className="text-[11px] sm:text-xs text-gray-400 sm:text-[#766B61] line-through font-sans tabular-nums font-normal">
+                <span className="text-xs text-[#6B6056] line-through font-sans tabular-nums font-normal">
                   MRP {formatINR(product.originalPrice)}
                 </span>
               )}
               {hasDiscount && (
-                <span className="sm:hidden text-[10px] font-semibold text-emerald-700 font-sans">
+                <span className="sm:hidden text-xs font-semibold text-emerald-800 font-sans">
                   ({discountPercent}% Off)
                 </span>
               )}
             </div>
 
             {/* Desktop You Save Label */}
-            <div className="hidden sm:flex h-5 sm:h-6 items-center pt-0.5">
+            <div className="hidden sm:flex min-h-[24px] items-center pt-0.5">
               {hasDiscount ? (
-                <span className="inline-block text-[11px] font-sans font-medium text-emerald-800 bg-emerald-50/90 border border-emerald-200/80 px-2 py-0.5 rounded truncate max-w-full">
+                <span className="inline-block text-xs font-sans font-medium text-emerald-800 bg-emerald-50/90 border border-emerald-200/80 px-2 py-0.5 rounded truncate max-w-full">
                   Save {formatINR(savingsAmount)} ({discountPercent}% OFF)
                 </span>
               ) : (
-                <span className="text-[11px] text-[#77736D] font-sans">
+                <span className="text-xs text-[#665E57] font-sans">
                   Direct Concierge Pricing
                 </span>
               )}
