@@ -762,7 +762,7 @@ export default function ProductListClient({ initialCategories = [] }: ProductLis
             </div>
 
             {/* Mobile Product Card Layout (< 768px) */}
-            <div className="md:hidden divide-y divide-slate-100">
+            <div className="md:hidden bg-slate-50/80 p-3 space-y-3.5">
               {products.map((p) => {
                 const primaryImg = p.images?.[0] || DEFAULT_FALLBACK_IMAGE;
                 const isPlaceholderImage = !p.images?.[0] || p.images[0] === DEFAULT_FALLBACK_IMAGE;
@@ -772,7 +772,9 @@ export default function ProductListClient({ initialCategories = [] }: ProductLis
                 return (
                   <div
                     key={p._id}
-                    className={`p-3.5 sm:p-4 transition-colors ${isSelected ? 'bg-blue-50/40' : 'hover:bg-slate-50/50'
+                    className={`rounded-2xl border p-4 shadow-2xs transition-colors ${isSelected
+                        ? 'border-blue-400 bg-blue-50/40 ring-2 ring-blue-500/15'
+                        : 'border-slate-200 bg-white hover:border-slate-300'
                       }`}
                   >
                     {/* Top Row: Checkbox + Thumbnail + Product Info */}
@@ -809,8 +811,8 @@ export default function ProductListClient({ initialCategories = [] }: ProductLis
                       </div>
 
                       {/* Info */}
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-start justify-between gap-1.5">
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <div className="flex items-start justify-between gap-2">
                           <h4 className="font-bold text-slate-900 text-xs sm:text-sm leading-snug break-words">
                             {p.name}
                           </h4>
@@ -822,12 +824,12 @@ export default function ProductListClient({ initialCategories = [] }: ProductLis
                         </div>
 
                         {/* SKU */}
-                        <div className="text-[11px] text-slate-500 mt-1">
+                        <div className="text-[11px] text-slate-500">
                           SKU: <span className="font-mono text-slate-700 font-medium">{p.sku || p.legacyId || 'N/A'}</span>
                         </div>
 
                         {/* Category & Subcategory */}
-                        <div className="text-[11px] text-slate-600 mt-0.5 flex flex-wrap items-center gap-1.5">
+                        <div className="text-[11px] text-slate-600 flex flex-wrap items-center gap-1.5">
                           <span className="capitalize font-medium text-slate-800">
                             {p.categoryLabel || p.category}
                           </span>
@@ -841,7 +843,7 @@ export default function ProductListClient({ initialCategories = [] }: ProductLis
 
                         {/* Colors */}
                         {Boolean((p.colorName || p.colors?.[0]?.name) || (p.linkedVariantCount && p.linkedVariantCount > 1)) && (
-                          <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                          <div className="pt-1 flex flex-wrap items-center gap-1.5">
                             {Boolean(p.colorName || p.colors?.[0]?.name) && (
                               <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] text-slate-700 font-medium">
                                 <span
@@ -861,8 +863,8 @@ export default function ProductListClient({ initialCategories = [] }: ProductLis
                       </div>
                     </div>
 
-                    {/* Middle Row: Price, MRP, Status, Availability */}
-                    <div className="pt-2.5 mt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                    {/* Middle Row: Price, MRP, Status */}
+                    <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                       <div>
                         <div className="flex items-baseline gap-1.5">
                           <span className="font-extrabold text-slate-900 text-sm sm:text-base">
@@ -874,15 +876,6 @@ export default function ProductListClient({ initialCategories = [] }: ProductLis
                             </span>
                           )}
                         </div>
-                        {p.stockQuantity !== undefined && (
-                          <div className="text-[10px] text-slate-500 mt-0.5">
-                            {p.inStock && p.stockQuantity > 0 ? (
-                              <span className="text-emerald-700 font-medium">{p.stockQuantity} in stock</span>
-                            ) : (
-                              <span className="text-rose-600 font-medium">Out of stock</span>
-                            )}
-                          </div>
-                        )}
                       </div>
 
                       <div className="shrink-0 flex items-center gap-1.5 flex-wrap justify-end">
@@ -907,7 +900,7 @@ export default function ProductListClient({ initialCategories = [] }: ProductLis
                     </div>
 
                     {/* Bottom Row: Actions */}
-                    <div className="pt-2.5 mt-2.5 border-t border-slate-100 flex items-center justify-between gap-1.5 flex-wrap">
+                    <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
                       <div className="flex items-center gap-1.5">
                         {/* View on Storefront (if published) */}
                         {p.isActive && (
