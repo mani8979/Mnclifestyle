@@ -37,10 +37,10 @@ export default function AdminHeader({ admin, onOpenMobileSidebar }: AdminHeaderP
         >
           <Menu className="w-5 h-5" />
         </button>
-        <div className="hidden sm:flex items-center gap-2 text-xs text-slate-500">
-          <span className="font-serif text-blue-600 font-bold text-sm">MNC LifeStyle</span>
-          <span>/</span>
-          <span className="text-slate-600 font-medium">Administration Portal</span>
+        <div className="hidden sm:flex items-center gap-2 text-xs text-slate-600 font-sans">
+          <span className="font-sans text-blue-700 font-bold text-sm tracking-tight">MNC LifeStyle</span>
+          <span aria-hidden="true" className="text-slate-300">/</span>
+          <span className="text-slate-700 font-medium">Administration Portal</span>
         </div>
       </div>
 
@@ -67,7 +67,7 @@ export default function AdminHeader({ admin, onOpenMobileSidebar }: AdminHeaderP
               <div className="text-xs font-semibold text-slate-900 leading-tight">
                 {admin.name}
               </div>
-              <div className="text-[10px] text-blue-600 font-medium tracking-wide uppercase">
+              <div className="text-[11px] text-blue-700 font-semibold tracking-wide uppercase">
                 {roleLabel}
               </div>
             </div>

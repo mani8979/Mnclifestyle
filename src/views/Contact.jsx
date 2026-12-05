@@ -107,7 +107,7 @@ Please get in touch with me.`);
 
         {/* Page Header */}
         <ScrollReveal className="text-center max-w-3xl mx-auto mb-16" delay={50}>
-          <span className="text-xs uppercase tracking-[0.25em] text-[#D69A4B] font-semibold block mb-2">
+          <span className="text-xs uppercase tracking-[0.25em] text-[#855214] font-semibold block mb-2">
             Client Concierge & Experience Centre
           </span>
           <h1 className="font-serif text-4xl sm:text-5xl text-charcoal font-normal tracking-tight mb-4">
@@ -147,17 +147,17 @@ Please get in touch with me.`);
                       href="https://www.google.com/maps?q=17.80386734008789,83.2098159790039&z=17&hl=en"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#D69A4B] hover:underline font-semibold inline-flex items-center gap-1"
+                      className="text-[#855214] hover:underline font-semibold inline-flex items-center gap-1"
                     >
                       <span>View on Google Maps</span>
                       <ArrowRight className="w-3 h-3" />
                     </a>
-                    <span className="text-[#E9D8C5]">¢</span>
+                    <span aria-hidden="true" className="text-[#8E8880]">•</span>
                     <a
                       href="https://www.google.com/maps/dir/?api=1&destination=17.80386734008789,83.2098159790039"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#211710] hover:text-[#D69A4B] font-semibold inline-flex items-center gap-1"
+                      className="text-[#211710] hover:text-[#855214] font-semibold inline-flex items-center gap-1"
                     >
                       <Navigation className="w-3 h-3 text-[#D69A4B]" />
                       <span>Get Directions</span>
@@ -189,7 +189,7 @@ Please get in touch with me.`);
                       href="https://wa.me/918790943457"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#25D366] font-bold hover:underline inline-block mt-1"
+                      className="text-[#117A38] font-bold hover:underline inline-block mt-1"
                     >
                       Chat on WhatsApp: {businessConfig.contact.displayPhone}
                     </a>
@@ -294,7 +294,7 @@ Please get in touch with me.`);
                       href={whatsappDirectFormUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-6 py-3 bg-[#25D366] text-white text-xs uppercase tracking-widest font-bold rounded-lg hover:bg-[#20ba5a] transition-colors flex items-center gap-2"
+                      className="px-6 py-3 bg-[#117A38] text-white text-xs uppercase tracking-widest font-bold rounded-lg hover:bg-[#0D622D] transition-colors flex items-center gap-2"
                     >
                       <MessageCircle className="w-4 h-4 fill-current" />
                       <span>Send to WhatsApp Now</span>
@@ -334,12 +334,12 @@ Please get in touch with me.`);
                           if (formErrors.fullName) setFormErrors({ ...formErrors, fullName: null });
                         }}
                         placeholder="e.g. Rajesh Sharma"
-                        className={`w-full h-11 sm:h-12 bg-white/80 border rounded-xl px-4 text-xs sm:text-sm text-charcoal placeholder:text-warmgrey focus:outline-none focus:ring-2 focus:ring-[#D69A4B]/30 focus:border-[#D69A4B] transition-all ${
+                        className={`w-full h-11 sm:h-12 bg-white/80 border rounded-xl px-4 text-base sm:text-sm text-charcoal placeholder:text-warmgrey focus:outline-none focus:ring-2 focus:ring-[#855214]/25 focus:border-[#855214] transition-all ${
                           formErrors.fullName ? 'border-red-400 bg-red-50/20' : 'border-[#E9D8C5]'
                         }`}
                       />
                       {formErrors.fullName && (
-                        <p className="text-[11px] text-red-600 mt-1 font-medium">{formErrors.fullName}</p>
+                        <p className="text-xs text-red-700 mt-1 font-medium">{formErrors.fullName}</p>
                       )}
                     </div>
                     <div>
@@ -356,12 +356,12 @@ Please get in touch with me.`);
                           if (formErrors.phone) setFormErrors({ ...formErrors, phone: null });
                         }}
                         placeholder="e.g. +91 87909 43457"
-                        className={`w-full h-11 sm:h-12 bg-white/80 border rounded-xl px-4 text-xs sm:text-sm text-charcoal placeholder:text-warmgrey focus:outline-none focus:ring-2 focus:ring-[#D69A4B]/30 focus:border-[#D69A4B] transition-all ${
+                        className={`w-full h-11 sm:h-12 bg-white/80 border rounded-xl px-4 text-base sm:text-sm text-charcoal placeholder:text-warmgrey focus:outline-none focus:ring-2 focus:ring-[#855214]/25 focus:border-[#855214] transition-all ${
                           formErrors.phone ? 'border-red-400 bg-red-50/20' : 'border-[#E9D8C5]'
                         }`}
                       />
                       {formErrors.phone && (
-                        <p className="text-[11px] text-red-600 mt-1 font-medium">{formErrors.phone}</p>
+                        <p className="text-xs text-red-700 mt-1 font-medium">{formErrors.phone}</p>
                       )}
                     </div>
                   </div>
@@ -379,7 +379,7 @@ Please get in touch with me.`);
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="e.g. rajesh@example.com"
-                        className="w-full h-11 sm:h-12 bg-white/80 border border-[#E9D8C5] rounded-xl px-4 text-xs sm:text-sm text-charcoal placeholder:text-warmgrey focus:outline-none focus:ring-2 focus:ring-[#D69A4B]/30 focus:border-[#D69A4B] transition-all"
+                        className="w-full h-11 sm:h-12 bg-white/80 border border-[#E9D8C5] rounded-xl px-4 text-base sm:text-sm text-charcoal placeholder:text-warmgrey focus:outline-none focus:ring-2 focus:ring-[#855214]/25 focus:border-[#855214] transition-all"
                       />
                     </div>
                     <div>
@@ -391,7 +391,7 @@ Please get in touch with me.`);
                         name="inquiryType"
                         value={formData.inquiryType}
                         onChange={(e) => setFormData({ ...formData, inquiryType: e.target.value })}
-                        className="w-full h-11 sm:h-12 bg-white/80 border border-[#E9D8C5] rounded-xl px-4 text-xs sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-[#D69A4B]/30 focus:border-[#D69A4B] transition-all cursor-pointer"
+                        className="w-full h-11 sm:h-12 bg-white/80 border border-[#E9D8C5] rounded-xl px-4 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-[#855214]/25 focus:border-[#855214] transition-all cursor-pointer"
                       >
                         <option value="WhatsApp Product Enquiry">WhatsApp Product Enquiry</option>
                         <option value="Showroom Visit">Private Showroom Visit</option>
@@ -411,7 +411,7 @@ Please get in touch with me.`);
                       name="projectScope"
                       value={formData.projectScope}
                       onChange={(e) => setFormData({ ...formData, projectScope: e.target.value })}
-                      className="w-full h-11 sm:h-12 bg-white/80 border border-[#E9D8C5] rounded-xl px-4 text-xs sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-[#D69A4B]/30 focus:border-[#D69A4B] transition-all cursor-pointer"
+                      className="w-full h-11 sm:h-12 bg-white/80 border border-[#E9D8C5] rounded-xl px-4 text-base sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-[#855214]/25 focus:border-[#855214] transition-all cursor-pointer"
                     >
                       <option value="Living Room / Sofas">Living Room (Sofas, Sectionals, Centre Tables)</option>
                       <option value="Dining Room">Dining Room (Dining Sets, Sideboards)</option>
@@ -436,12 +436,12 @@ Please get in touch with me.`);
                         if (formErrors.message) setFormErrors({ ...formErrors, message: null });
                       }}
                       placeholder="Tell us about your room dimensions, preferred wood species, or pieces you are interested in..."
-                      className={`w-full bg-white/80 border rounded-xl p-4 text-xs sm:text-sm text-charcoal placeholder:text-warmgrey focus:outline-none focus:ring-2 focus:ring-[#D69A4B]/30 focus:border-[#D69A4B] transition-all min-h-[110px] ${
+                      className={`w-full bg-white/80 border rounded-xl p-4 text-base sm:text-sm text-charcoal placeholder:text-warmgrey focus:outline-none focus:ring-2 focus:ring-[#855214]/25 focus:border-[#855214] transition-all min-h-[110px] ${
                         formErrors.message ? 'border-red-400 bg-red-50/20' : 'border-[#E9D8C5]'
                       }`}
                     />
                     {formErrors.message && (
-                      <p className="text-[11px] text-red-600 mt-1 font-medium">{formErrors.message}</p>
+                      <p className="text-xs text-red-700 mt-1 font-medium">{formErrors.message}</p>
                     )}
                   </div>
 
@@ -454,7 +454,7 @@ Please get in touch with me.`);
                       <Send className="w-4 h-4 shrink-0" />
                       <span>Submit Consultation Request</span>
                     </button>
-                    <p className="text-[11px] text-warmgrey text-center mt-2.5 font-sans">
+                    <p className="text-xs text-warmgrey text-center mt-2.5 font-sans">
                       We respect your privacy. No marketing spam.
                     </p>
                   </div>
@@ -473,14 +473,14 @@ Please get in touch with me.`);
             {/* Location Heading & Action Buttons */}
             <div className="p-6 sm:p-8 lg:p-10 border-b border-[#E9D8C5] flex flex-col md:flex-row md:items-center justify-between gap-6 bg-[#F8F0E8]/40">
               <div>
-                <div className="flex items-center gap-2 text-[#D69A4B] text-xs uppercase tracking-[0.2em] font-bold mb-1.5">
-                  <MapPin className="w-4 h-4" />
+                <div className="flex items-center gap-2 text-[#855214] text-xs uppercase tracking-[0.2em] font-bold mb-1.5">
+                  <MapPin className="w-4 h-4 text-[#D69A4B]" />
                   <span>Showroom & Experience Centre</span>
                 </div>
                 <h2 className="font-serif text-2xl sm:text-3xl text-[#211710] font-normal tracking-tight">
                   MNC LifeStyle Furniture
                 </h2>
-                <p className="text-xs sm:text-sm text-[#766B61] mt-1 font-sans">
+                <p className="text-xs sm:text-sm text-[#665E57] mt-1 font-sans">
                   Visakhapatnam, Andhra Pradesh, India
                 </p>
               </div>
@@ -524,7 +524,7 @@ Please get in touch with me.`);
         {/* FAQ Accordion Section */}
         <ScrollReveal className="max-w-4xl mx-auto" delay={100}>
           <div className="text-center mb-10">
-            <span className="text-xs uppercase tracking-[0.25em] text-[#D69A4B] font-semibold block mb-2">
+            <span className="text-xs uppercase tracking-[0.25em] text-[#855214] font-semibold block mb-2">
               Frequently Asked Questions
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl text-charcoal font-normal tracking-tight">
@@ -542,7 +542,7 @@ Please get in touch with me.`);
                 >
                   <button
                     onClick={() => setActiveFaq(isOpen ? -1 : idx)}
-                    className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-serif text-lg text-charcoal hover:text-[#D69A4B] transition-colors"
+                    className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-serif text-lg text-charcoal hover:text-[#855214] transition-colors"
                   >
                     <span>{faq.q}</span>
                     {isOpen ? (

@@ -108,7 +108,7 @@ export default async function AdminDashboardPage() {
               </div>
 
               <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span className="text-slate-500 text-[11px] font-medium">{card.change}</span>
+                <span className="text-slate-600 text-xs font-medium">{card.change}</span>
                 {card.href !== '#' && (
                   <Link
                     href={card.href}
@@ -194,20 +194,20 @@ export default async function AdminDashboardPage() {
                 <span className="font-mono text-slate-800 font-semibold">jose HS256 JWT</span>
               </li>
               <li className="flex items-center justify-between pb-3 border-b border-slate-100">
-                <span className="text-slate-500 font-medium">Cookie Transport:</span>
-                <span className="font-mono text-emerald-600 font-semibold">HTTP-Only, SameSite=Lax</span>
+                <span className="text-slate-600 font-medium">Cookie Transport:</span>
+                <span className="font-mono text-emerald-700 font-semibold">HTTP-Only, SameSite=Lax</span>
               </li>
               <li className="flex items-center justify-between pb-3 border-b border-slate-100">
-                <span className="text-slate-500 font-medium">Password Encryption:</span>
+                <span className="text-slate-600 font-medium">Password Encryption:</span>
                 <span className="font-mono text-slate-800 font-semibold">bcrypt (12 rounds)</span>
               </li>
               <li className="flex items-center justify-between pb-3 border-b border-slate-100">
-                <span className="text-slate-500 font-medium">Brute-force Shield:</span>
-                <span className="font-mono text-emerald-600 font-semibold">Active (5 attempts / 15m)</span>
+                <span className="text-slate-600 font-medium">Brute-force Shield:</span>
+                <span className="font-mono text-emerald-700 font-semibold">Active (5 attempts / 15m)</span>
               </li>
               <li className="flex items-center justify-between">
-                <span className="text-slate-500 font-medium">Origin Verification:</span>
-                <span className="font-mono text-emerald-600 font-semibold">Enforced</span>
+                <span className="text-slate-600 font-medium">Origin Verification:</span>
+                <span className="font-mono text-emerald-700 font-semibold">Enforced</span>
               </li>
             </ul>
           </div>

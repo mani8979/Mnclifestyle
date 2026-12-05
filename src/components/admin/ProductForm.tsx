@@ -551,10 +551,10 @@ export default function ProductForm({
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Products</span>
           </Link>
-          <h1 className="font-serif text-3xl sm:text-4xl text-slate-900 font-normal tracking-tight">
+          <h1 className="font-sans text-2xl sm:text-3xl text-slate-900 font-bold tracking-tight">
             {isEdit ? `Edit Product: ${initialProduct?.name}` : 'Add New Furniture Product'}
           </h1>
-          <p className="text-xs text-slate-500 mt-1 font-sans">
+          <p className="text-xs sm:text-sm text-slate-600 mt-1 font-sans">
             Fill in the handcrafted furniture details, dimensions, pricing, and high-resolution imagery.
           </p>
         </div>
@@ -612,7 +612,7 @@ export default function ProductForm({
         <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
           <div className="flex items-center gap-2 pb-4 border-b border-slate-100">
             <Layers className="w-4 h-4 text-blue-600" />
-            <h2 className="font-serif text-lg text-slate-900 font-normal">
+            <h2 className="font-sans text-lg text-slate-900 font-bold tracking-tight">
               1. Basic Furniture Identification
             </h2>
           </div>
@@ -629,7 +629,7 @@ export default function ProductForm({
                 value={name}
                 onChange={(e) => handleNameChange(e.target.value)}
                 placeholder="e.g. Aura Curved Bouclé Sofa"
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 transition-colors"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-base sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 transition-colors"
               />
             </div>
 
@@ -857,8 +857,8 @@ export default function ProductForm({
         <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
           <div className="flex items-center gap-2 pb-4 border-b border-slate-100">
             <Tags className="w-4 h-4 text-blue-600" />
-            <h2 className="font-serif text-lg text-slate-900 font-normal">
-              2. Pricing & Publication (INR ₹)
+            <h2 className="font-sans text-lg text-slate-900 font-bold tracking-tight">
+              2. Pricing &amp; Publication (INR ₹)
             </h2>
           </div>
 
@@ -877,7 +877,7 @@ export default function ProductForm({
                 placeholder="145000"
                 className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-semibold text-blue-600 placeholder-slate-400 focus:outline-none focus:border-blue-600 transition-colors"
               />
-              <span className="text-[10px] text-slate-400 mt-1 block">
+              <span className="text-xs text-slate-600 mt-1.5 block font-sans">
                 Formatted: {price ? formatINR(Number(price)) : '₹0'}
               </span>
             </div>
@@ -893,10 +893,10 @@ export default function ProductForm({
                 value={originalPrice}
                 onChange={(e) => setOriginalPrice(e.target.value)}
                 placeholder="165000"
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-500 placeholder-slate-400 focus:outline-none focus:border-blue-600 transition-colors"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:border-blue-600 transition-colors"
               />
               {discountText && (
-                <span className="text-[10px] text-emerald-400 font-medium mt-1 block">
+                <span className="text-xs text-emerald-700 font-semibold mt-1.5 block">
                   Active Discount: {discountText}
                 </span>
               )}
@@ -956,7 +956,7 @@ export default function ProductForm({
           <div className="flex items-center justify-between pb-4 border-b border-slate-100">
             <div className="flex items-center gap-2">
               <ImageIcon className="w-4 h-4 text-blue-600" />
-              <h2 className="font-serif text-lg text-slate-900 font-normal">
+              <h2 className="font-sans text-lg text-slate-900 font-bold tracking-tight">
                 3. High-Resolution Imagery (Cloudinary Media)
               </h2>
             </div>
@@ -973,7 +973,7 @@ export default function ProductForm({
         <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
           <div className="flex items-center gap-2 pb-4 border-b border-slate-100">
             <Palette className="w-4 h-4 text-blue-600" />
-            <h2 className="font-serif text-lg text-slate-900 font-normal">
+            <h2 className="font-sans text-lg text-slate-900 font-bold tracking-tight">
               4. Color Variant Mapping
             </h2>
           </div>
@@ -1009,10 +1009,10 @@ export default function ProductForm({
             <div className="flex items-center gap-2">
               <Layers className="w-4 h-4 text-blue-600" />
               <div>
-                <h2 className="font-serif text-lg text-slate-900 font-normal">
-                  5. Architectural Integrity & Specifications Accordions
+                <h2 className="font-sans text-lg text-slate-900 font-bold tracking-tight">
+                  5. Architectural Integrity &amp; Specifications Accordions
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-600 mt-0.5">
                   Customize the 5 standard accordion sections or add new custom sections for this piece.
                 </p>
               </div>

@@ -236,28 +236,28 @@ export default function Shop({ initialProducts, initialCategories }) {
       <div className="max-w-[1672px] mx-auto px-3 sm:px-8 lg:px-[50px]">
         
         {/* 1. Compact Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex items-center justify-center space-x-2 text-[11px] sm:text-xs text-[#766B61] mb-1 sm:mb-1.5">
+        <nav aria-label="Breadcrumb" className="flex items-center justify-center space-x-2 text-xs text-[#665E57] mb-1.5 sm:mb-2">
           <Link to="/" className="hover:text-[#211710] transition-colors">Home</Link>
-          <span className="text-[#DDD3C4]">/</span>
+          <span aria-hidden="true" className="text-[#8E8880]">/</span>
           <span className="text-[#211710] font-medium">Shop</span>
         </nav>
 
         {/* 2. Compact Page Header */}
-        <div className="mb-2.5 sm:mb-3 text-center max-w-xl mx-auto">
-          <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.25em] text-[#855214] font-bold block mb-0.5">
+        <div className="mb-3 sm:mb-4 text-center max-w-2xl mx-auto">
+          <span className="text-xs uppercase tracking-[0.2em] text-[#855214] font-bold block mb-1">
             THE MNC CATALOG
           </span>
-          <h1 className="font-serif text-2xl sm:text-[28px] text-[#211710] font-normal tracking-tight leading-tight mb-0.5">
+          <h1 className="font-serif text-[28px] sm:text-[34px] lg:text-[42px] text-[#211710] font-normal tracking-tight leading-[1.18] mb-1">
             Discover Our Furniture
           </h1>
-          <p className="text-xs sm:text-[13px] text-[#766B61] leading-normal font-sans">
+          <p className="text-sm sm:text-[15px] text-[#665E57] leading-relaxed font-sans">
             Explore thoughtfully curated furniture designed for contemporary Indian homes.
           </p>
         </div>
 
         {/* 3. Horizontal Category Navigation Bar */}
-        <div className="relative mb-2.5 sm:mb-3">
-          <div className="overflow-x-auto no-scrollbar scroll-smooth whitespace-nowrap py-0.5 snap-x snap-mandatory pr-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="relative mb-3 sm:mb-3.5">
+          <div className="overflow-x-auto no-scrollbar scroll-smooth whitespace-nowrap py-0.5 snap-x snap-mandatory pr-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <div className="inline-flex items-center gap-1.5 sm:gap-2 px-0.5">
               {categoryNavItems.map((cat) => {
                 const isActive = selectedCategory === cat.id;
@@ -269,7 +269,7 @@ export default function Shop({ initialProducts, initialCategories }) {
                     className={`px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-200 shrink-0 snap-start ${
                       isActive
                         ? 'bg-[#211710] text-white shadow-xs border border-[#211710]'
-                        : 'bg-white text-[#211710] hover:border-[#D69A4B] hover:text-[#D69A4B] border border-[#E9D8C5]'
+                        : 'bg-white text-[#211710] hover:border-[#855214] hover:text-[#855214] border border-[#E9D8C5]'
                     }`}
                     aria-pressed={isActive}
                   >
@@ -279,29 +279,29 @@ export default function Shop({ initialProducts, initialCategories }) {
               })}
             </div>
           </div>
-          {/* Right-edge gradient fade hint */}
-          <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-[#F8F0E8] to-transparent sm:hidden" />
+          {/* Right-edge gradient fade hint (visible across breakpoints where list clips) */}
+          <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-[#F8F0E8] via-[#F8F0E8]/85 to-transparent" />
         </div>
 
         {/* 4. Compact Shopping Toolbar */}
-        <div className="bg-white rounded-2xl p-2.5 sm:p-2.5 border border-[#E9D8C5] shadow-2xs mb-3 sm:mb-3.5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5 sm:gap-3">
+        <div className="bg-white rounded-2xl p-2.5 sm:p-2.5 border border-[#E9D8C5] shadow-2xs mb-3.5 sm:mb-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5 sm:gap-3">
           
-          {/* Left: Search Input (h-11 on mobile with consistent radius) */}
+          {/* Left: Search Input (16px on mobile prevents iOS Safari auto-zoom) */}
           <div className="relative flex-1 max-w-full md:max-w-xs lg:max-w-sm">
-            <Search className="w-4 h-4 text-[#766B61] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#665E57] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search furniture (e.g. Bouclé, Teak)..."
-              className="w-full h-11 sm:h-10 bg-[#F8F0E8]/50 border border-[#E9D8C5] rounded-xl sm:rounded-full pl-10 pr-8 text-xs text-[#211710] placeholder:text-[#766B61]/70 focus:outline-none focus:border-[#D69A4B] transition-colors"
+              className="w-full h-11 sm:h-10 bg-[#F8F0E8]/50 border border-[#E9D8C5] rounded-xl sm:rounded-full pl-10 pr-8 text-base sm:text-xs text-[#211710] placeholder:text-[#665E57] focus:outline-none focus:border-[#855214] transition-colors"
               aria-label="Search products"
             />
             {searchTerm && (
               <button
                 type="button"
                 onClick={() => setSearchTerm('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#766B61] hover:text-[#211710] text-sm font-bold p-1"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#665E57] hover:text-[#211710] text-sm font-bold p-1"
                 aria-label="Clear search"
               >
                 ×
@@ -316,24 +316,24 @@ export default function Shop({ initialProducts, initialCategories }) {
             <button
               type="button"
               onClick={() => setIsFilterDrawerOpen(true)}
-              className="h-11 sm:h-10 w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 bg-white hover:bg-[#F8F0E8] border border-[#E9D8C5] rounded-xl sm:rounded-full text-[11px] sm:text-xs font-medium text-[#211710] transition-colors shadow-2xs"
+              className="h-11 sm:h-10 w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 bg-white hover:bg-[#F8F0E8] border border-[#E9D8C5] rounded-xl sm:rounded-full text-sm sm:text-xs font-medium text-[#211710] transition-colors shadow-2xs"
               aria-label="Open filter options"
             >
-              <SlidersHorizontal className="w-3.5 h-3.5 text-[#D69A4B]" />
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#855214]" />
               <span>Filters</span>
               {activeFilterCount > 0 && (
-                <span className="w-4 h-4 rounded-full bg-[#211710] text-white text-[10px] font-bold flex items-center justify-center">
+                <span className="w-4 h-4 rounded-full bg-[#211710] text-white text-[11px] font-bold flex items-center justify-center">
                   {activeFilterCount}
                 </span>
               )}
             </button>
 
-            {/* Sort Dropdown */}
+            {/* Sort Dropdown (16px on mobile prevents iOS Safari auto-zoom) */}
             <div className="relative w-full sm:w-auto">
               <select
                 value={selectedSort}
                 onChange={(e) => setSelectedSort(e.target.value)}
-                className="h-11 sm:h-10 w-full sm:w-auto bg-white hover:bg-[#F8F0E8] border border-[#E9D8C5] rounded-xl sm:rounded-full pl-2.5 sm:pl-3.5 pr-6 sm:pr-8 text-[11px] sm:text-xs font-medium text-[#211710] focus:outline-none focus:border-[#D69A4B] cursor-pointer shadow-2xs transition-colors appearance-none"
+                className="h-11 sm:h-10 w-full sm:w-auto bg-white hover:bg-[#F8F0E8] border border-[#E9D8C5] rounded-xl sm:rounded-full pl-3 sm:pl-3.5 pr-7 sm:pr-8 text-base sm:text-xs font-medium text-[#211710] focus:outline-none focus:border-[#855214] cursor-pointer shadow-2xs transition-colors appearance-none"
                 aria-label="Sort products"
               >
                 <option value="featured">Featured Curations</option>
@@ -341,11 +341,11 @@ export default function Shop({ initialProducts, initialCategories }) {
                 <option value="price-high">Price: High to Low</option>
                 <option value="rating">Customer Rating</option>
               </select>
-              <ChevronDown className="w-3.5 h-3.5 text-[#766B61] absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <ChevronDown className="w-3.5 h-3.5 text-[#665E57] absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
 
             {/* Product Count Indicator */}
-            <span className="text-xs text-[#766B61] font-medium hidden sm:inline-block ml-1">
+            <span className="text-xs text-[#665E57] font-medium hidden sm:inline-block ml-1">
               <strong className="text-[#211710] font-semibold">{filteredProducts.length}</strong> {filteredProducts.length === 1 ? 'piece' : 'pieces'}
             </span>
 
@@ -355,7 +355,7 @@ export default function Shop({ initialProducts, initialCategories }) {
         {/* Active Filter Chips Strip (If any filters applied) */}
         {activeFilterCount > 0 && (
           <div className="flex flex-wrap items-center gap-2 mb-4 sm:mb-5 text-xs">
-            <span className="text-[#766B61] text-[11px] uppercase tracking-wider font-semibold mr-1">
+            <span className="text-[#665E57] text-xs uppercase tracking-wider font-semibold mr-1">
               Active Filters:
             </span>
 
@@ -458,7 +458,7 @@ export default function Shop({ initialProducts, initialCategories }) {
             <button
               type="button"
               onClick={handleResetFilters}
-              className="text-[#D99B4A] hover:text-[#211710] font-semibold text-xs ml-1 transition-colors flex items-center gap-1"
+              className="text-[#855214] hover:text-[#211710] font-semibold text-xs ml-1 transition-colors flex items-center gap-1"
             >
               <RotateCcw className="w-3 h-3" />
               <span>Clear All</span>
@@ -561,7 +561,7 @@ export default function Shop({ initialProducts, initialCategories }) {
                       <button
                         type="button"
                         onClick={() => setSelectedColor('all')}
-                        className="text-[11px] font-semibold text-[#D69A4B] hover:text-[#211710]"
+                        className="text-xs font-semibold text-[#855214] hover:text-[#211710]"
                       >
                         Clear
                       </button>
@@ -643,7 +643,7 @@ export default function Shop({ initialProducts, initialCategories }) {
                   className="w-full accent-[#211710] cursor-pointer"
                   aria-label="Maximum price filter"
                 />
-                <div className="flex justify-between text-[10px] text-[#766B61] mt-1 font-mono">
+                <div className="flex justify-between text-xs text-[#665E57] mt-1 font-sans tabular-nums">
                   <span>₹15,000</span>
                   <span>₹3,00,000</span>
                 </div>

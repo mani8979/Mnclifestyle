@@ -41,9 +41,9 @@ export default {
           600: '#4E443C',
         },
         warmgrey: {
-          DEFAULT: '#77736D',
-          light: '#A39F99',
-          dark: '#58554F',
+          DEFAULT: '#665E57', // Accessible warm muted text (WCAG AA compliant >= 5.2:1 on ivory/white)
+          light: '#8E8880',
+          dark: '#4A443F',
         },
         bronze: {
           light: '#D69A4B',
@@ -61,7 +61,6 @@ export default {
       fontFamily: {
         serif: ['var(--font-playfair)', '"Playfair Display"', 'Georgia', 'serif'],
         sans: ['var(--font-inter)', 'Inter', 'system-ui', 'sans-serif'],
-        playfair: ['var(--font-playfair)', '"Playfair Display"', 'Georgia', 'serif'],
       },
       letterSpacing: {
         luxury: '0.2em',
