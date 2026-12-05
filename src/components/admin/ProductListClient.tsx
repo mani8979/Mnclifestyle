@@ -823,11 +823,6 @@ export default function ProductListClient({ initialCategories = [] }: ProductLis
                           )}
                         </div>
 
-                        {/* SKU */}
-                        <div className="text-[11px] text-slate-500">
-                          SKU: <span className="font-mono text-slate-700 font-medium">{p.sku || p.legacyId || 'N/A'}</span>
-                        </div>
-
                         {/* Category & Subcategory */}
                         <div className="text-[11px] text-slate-600 flex flex-wrap items-center gap-1.5">
                           <span className="capitalize font-medium text-slate-800">
