@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { Link } from '@/lib/router-bridge';
@@ -82,13 +82,13 @@ export default function ShopTheLook() {
                 <h4 className="font-serif text-lg font-medium text-charcoal leading-snug truncate">
                   {activeProduct.name}
                 </h4>
-                <div className="flex items-baseline gap-2 mt-1">
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mt-1">
                   <span className="font-sans font-bold tabular-nums text-base text-charcoal">
                     {formatINR(activeProduct.price)}
                   </span>
-                  {activeProduct.originalPrice && (
+                  {Number(activeProduct.price) > 0 && Number(activeProduct.originalPrice) > Number(activeProduct.price) && (
                     <span className="text-xs text-warmgrey line-through font-sans tabular-nums">
-                      {formatINR(activeProduct.originalPrice)}
+                      MRP {formatINR(activeProduct.originalPrice)}
                     </span>
                   )}
                 </div>

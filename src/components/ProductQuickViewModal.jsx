@@ -220,13 +220,16 @@ export default function ProductQuickViewModal({ product, isOpen, onClose }) {
                 <FormattedTitle text={activeProduct.name} />
               </h3>
 
+              <span className="block text-[11px] uppercase tracking-wider text-warmgrey font-medium mb-0.5">
+                Selling Price
+              </span>
               <div className="flex flex-wrap items-baseline gap-2.5 mb-3">
                 <span className="font-sans font-bold tabular-nums text-2xl text-charcoal">
                   {formatINR(effectivePrice)}
                 </span>
-                {effectiveOriginalPrice > effectivePrice && (
+                {effectivePrice > 0 && effectiveOriginalPrice > effectivePrice && (
                   <span className="text-xs text-warmgrey line-through font-sans tabular-nums">
-                    {formatINR(effectiveOriginalPrice)}
+                    MRP {formatINR(effectiveOriginalPrice)}
                   </span>
                 )}
                 <span className="text-[11px] text-[#49301F] font-medium ml-1">

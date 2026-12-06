@@ -871,6 +871,7 @@ export default function ProductForm({
               <input
                 type="number"
                 min="0"
+                step="any"
                 required
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
@@ -890,11 +891,17 @@ export default function ProductForm({
               <input
                 type="number"
                 min="0"
+                step="any"
                 value={originalPrice}
                 onChange={(e) => setOriginalPrice(e.target.value)}
                 placeholder="165000"
                 className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:border-blue-600 transition-colors"
               />
+              {originalPrice !== '' && Number(originalPrice) > 0 ? (
+                <span className="text-xs text-slate-600 mt-1.5 block font-sans">
+                  Formatted MRP: {formatINR(Number(originalPrice))}
+                </span>
+              ) : null}
               {discountText && (
                 <span className="text-xs text-emerald-700 font-semibold mt-1.5 block">
                   Active Discount: {discountText}

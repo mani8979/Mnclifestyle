@@ -107,6 +107,14 @@ export default function ProductDetails({ initialProduct, initialRelatedProducts 
       : product;
 
   const discount = calculateDiscount(effectivePrice, effectiveOriginalPrice);
+  const hasEffectiveMrp =
+    Number.isFinite(effectivePrice) &&
+    effectivePrice > 0 &&
+    Number.isFinite(effectiveOriginalPrice) &&
+    effectiveOriginalPrice > effectivePrice;
+  const savingsAmount = hasEffectiveMrp
+    ? Math.round((effectiveOriginalPrice - effectivePrice) * 100) / 100
+    : 0;
   const isOutOfStock =
     product.inStock === false ||
     (Boolean(product.trackInventory) &&
@@ -304,20 +312,20 @@ export default function ProductDetails({ initialProduct, initialRelatedProducts 
             {/* Current Price, MRP, and Savings */}
             <div className="mb-3 sm:mb-3.5 pb-3 border-b border-[#E9D8C5]">
               <span className="text-xs uppercase tracking-widest text-[#665E57] font-semibold block mb-1">
-                PRICE
+                Selling Price
               </span>
               <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
                 <span className="font-sans font-bold tabular-nums text-2xl sm:text-3xl lg:text-[32px] text-[#211710] tracking-tight leading-none">
                   {formatINR(effectivePrice)}
                 </span>
-                {effectiveOriginalPrice > effectivePrice && (
+                {hasEffectiveMrp && (
                   <span className="text-xs sm:text-sm text-[#6B6056] line-through font-sans tabular-nums">
                     MRP {formatINR(effectiveOriginalPrice)}
                   </span>
                 )}
-                {effectiveOriginalPrice > effectivePrice && discount && (
+                {hasEffectiveMrp && savingsAmount > 0 && (
                   <span className="inline-block px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-sans tabular-nums font-semibold">
-                    Save {formatINR(effectiveOriginalPrice - effectivePrice)} ({discount})
+                    Save {formatINR(savingsAmount)}{discount ? ` (${discount})` : ''}
                   </span>
                 )}
               </div>
@@ -518,9 +526,9 @@ export default function ProductDetails({ initialProduct, initialRelatedProducts 
                           <span className="font-sans font-bold tabular-nums text-sm sm:text-base text-[#211710]">
                             {formatINR(p.price)}
                           </span>
-                          {p.originalPrice && p.originalPrice > p.price && (
+                          {Number(p.price) > 0 && Number(p.originalPrice) > Number(p.price) && (
                             <span className="text-xs text-[#6B6056] line-through font-sans tabular-nums">
-                              {formatINR(p.originalPrice)}
+                              MRP {formatINR(p.originalPrice)}
                             </span>
                           )}
                         </div>
@@ -840,15 +848,15 @@ export default function ProductDetails({ initialProduct, initialRelatedProducts 
           {/* Price & Savings Display */}
           <div className="flex flex-col min-w-0">
             <span className="text-[10px] uppercase tracking-wider text-[#C9BBAE] font-medium leading-none mb-1">
-              PRICE
+              Selling Price
             </span>
             <div className="flex items-baseline flex-wrap gap-x-1.5 gap-y-0.5">
               <span className="font-sans font-bold tabular-nums text-base sm:text-xl text-white leading-none">
                 {formatINR(effectivePrice)}
               </span>
-              {effectiveOriginalPrice > effectivePrice && (
+              {hasEffectiveMrp && (
                 <span className="text-[11px] text-[#C9BBAE] line-through font-sans tabular-nums">
-                  {formatINR(effectiveOriginalPrice)}
+                  MRP {formatINR(effectiveOriginalPrice)}
                 </span>
               )}
             </div>
